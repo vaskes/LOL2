@@ -1,4 +1,4 @@
-# Lands of Lore: Guardians of Destiny — disassembly and a port for Linux and Windows
+# Lands of Lore: Guardians of Destiny — reverse engineering and a port for Linux and Windows
 
 **An independent game engine in Go for *Lands of Lore: Guardians of Destiny*
 (Westwood Studios, 1997) and a data pipeline that turns your own copy of the CD
