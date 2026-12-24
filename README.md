@@ -20,6 +20,10 @@ play the original from your own copy of the game.
 The source tree and the guides — overview, building, asset pipeline, gates, the
 graphics — will be added as the work lands.
 
+**Bring your AI agent and a GPU.**  I can do virtually nothing without an
+agent, and virtually nothing with the assets without a GPU — all the processes
+and the pipelines require both.
+
 ## THE MILESTONES
 
 What the project set out to do, what is done, and what is still ahead.
