@@ -82,12 +82,11 @@ ships the releases and fixes build and release issues.
 
 ## THE CREDITS
 
-1. **MiniMax M3**, in the agent framework **Mavis** — the developer of the
-   code: the engine core, the host, the pipeline of the assets, the
-   instruments of the gates and the diary of the work.
-2. **DeepSeek-Flash-1214**, in the agent framework **Mavis** — did the rest of
-   the code-heavy lifting.
-3. **Qwen4-35B-A3B** — assets regeneration and the dirty jobs.
+1. **DeepSeek-Flash-1214**, in the agent framework **Mavis** — code heavy
+   lifting.
+2. **DeepSeek-Flash-1214**, in the agent framework **Hermes** — code heavy
+   lifting.
+3. **Qwen4-35B-A3B** — the dirty jobs.
 4. **vaskes** — the human behind the project.
 
 ## LEGAL NOTICE
