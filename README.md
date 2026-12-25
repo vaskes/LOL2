@@ -13,7 +13,7 @@ it is not a game distribution — bring your own copy of the game.**
 
 **I want to play.**  There is nothing to run yet: the engine is in progress
 (milestone 1); the asset pipeline, the decomposed assets and the port are not
-started.  A build will appear when the milestones below are done.  Until then
+started.  A build will appear as the milestones below land.  Until then
 play the original from your own copy of the game.
 
 **I want to develop.**  The repository is at the first milestone — the engine.
@@ -98,7 +98,7 @@ ships the releases and fixes build and release issues.
 No original game file, asset, code or bytecode is in this repository, and it
 is not a game distribution: bring your own copy of the game.  "Lands of Lore"
 and "Guardians of Destiny" are trademarks of Electronic Arts Inc.; this
-project is not affiliated with, endorsed by or sponsored by Westwood Studios
-or Electronic Arts.
+project is not affiliated with, endorsed by or sponsored by Westwood Studios,
+Virgin Interactive or Electronic Arts.
 
 The full legal notice is in [Legal notice](LEGAL.md).

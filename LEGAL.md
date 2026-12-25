@@ -4,9 +4,10 @@
 
 **This project contains no original file, asset, code or bytecode of the
 original game.**  *Lands of Lore: Guardians of Destiny* was developed by
-**Westwood Studios** and published by **Electronic Arts** in 1997; the rights
-to it are held by **Electronic Arts** today.  Everything in this repository is
-our own code: it was written from the observation of the behaviour of the
+**Westwood Studios** and published by **Virgin Interactive** in 1997; the
+rights to it are held by **Electronic Arts** today.  Everything in this
+repository is our own work: it was written from the observation of the
+behaviour of the
 game, and it is distributed under the GNU General Public License version 3
 (https://www.gnu.org/licenses/gpl-3.0.html).
 
@@ -19,7 +20,7 @@ this repository.
 
 "Lands of Lore" and "Guardians of Destiny" are trademarks of Electronic Arts
 Inc.  This project is not affiliated with, endorsed by or sponsored by
-Westwood Studios or Electronic Arts.
+Westwood Studios, Virgin Interactive or Electronic Arts.
 
 ---
 
