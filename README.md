@@ -104,3 +104,6 @@ project is not affiliated with, endorsed by or sponsored by Westwood Studios,
 Virgin Interactive or Electronic Arts.
 
 The full legal notice is in [Legal notice](LEGAL.md).
+
+GitHub stars are always welcome — stars are required for the Windows code
+signing certificate application.
