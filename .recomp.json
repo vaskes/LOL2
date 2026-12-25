@@ -3,10 +3,7 @@
   "game": "Lands of Lore: Guardians of Destiny",
   "wikidata": "Q3217112",
   "system": "PC (DOS)",
-  "type": [
-    "decomp",
-    "port"
-  ],
+  "type": "port",
   "project": "Lands of Lore: Guardians of Destiny — reverse engineering and a port for Linux and Windows",
   "status": "in-progress",
   "targets": [
