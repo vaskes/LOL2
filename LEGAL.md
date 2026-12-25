@@ -6,9 +6,11 @@
 original game.**  *Lands of Lore: Guardians of Destiny* was developed by
 **Westwood Studios** and published by **Virgin Interactive** in 1997; the
 rights to it are held by **Electronic Arts** today.  Everything in this
-repository is our own work: it was written from the observation of the
-behaviour of the game, and it is distributed under the GNU General Public
-License version 3 (https://www.gnu.org/licenses/gpl-3.0.html).
+repository is our own work: it is written from scratch and from the
+observation of the behaviour of the game, and it is distributed under the
+**MIT License** (see `LICENSE`).  If you reuse anything from here, keep the
+copyright notice and link to this repository:
+https://github.com/vaskes/LOL2.
 
 The project is nevertheless a derivative work of the original game in the
 sense of the copyright law: it implements the systems of that game.  The
@@ -23,4 +25,4 @@ Westwood Studios, Virgin Interactive or Electronic Arts.
 
 ---
 
-[Back to README](README.md)
+Related: `LICENSE` (MIT) · [Back to README](README.md)

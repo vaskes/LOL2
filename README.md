@@ -96,8 +96,10 @@ ships the releases and fixes build and release issues.
 ## LEGAL NOTICE
 
 No original game file, asset, code or bytecode is in this repository, and it
-is not a game distribution: bring your own copy of the game.  "Lands of Lore"
-and "Guardians of Destiny" are trademarks of Electronic Arts Inc.; this
+is not a game distribution: bring your own copy of the game.  The project's
+own work is under the MIT License ([LICENSE](LICENSE)); if you reuse anything
+from here, keep the copyright notice and link to this repository.  "Lands of
+Lore" and "Guardians of Destiny" are trademarks of Electronic Arts Inc.; this
 project is not affiliated with, endorsed by or sponsored by Westwood Studios,
 Virgin Interactive or Electronic Arts.
 
