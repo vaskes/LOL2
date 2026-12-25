@@ -1,0 +1,36 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Lands of Lore: Guardians of Destiny",
+  "wikidata": "Q3217112",
+  "system": "PC (DOS)",
+  "type": [
+    "decomp",
+    "port"
+  ],
+  "project": "Lands of Lore: Guardians of Destiny — reverse engineering and a port for Linux and Windows",
+  "status": "in-progress",
+  "targets": [
+    "Linux",
+    "Windows"
+  ],
+  "toolchain": [
+    "Go",
+    "Lua",
+    "Python 3"
+  ],
+  "approach": "Reverse engineering and a cross-platform port: an independent game engine in Go, with an offline pipeline that turns your own copy of the CD into modern assets — PNG, WAV, JSON and Lua — the game's 1997 logic translated from its pseudo-assembly into Lua, so the runtime opens no original game file.",
+  "maintainers": [
+    {
+      "name": "vaskes",
+      "link": "https://github.com/vaskes"
+    }
+  ],
+  "tags": [
+    "reverse-engineering",
+    "DOS",
+    "Go",
+    "Lua",
+    "preservation"
+  ],
+  "notes": "At the start: milestone 1 (the independent Go engine) is in progress at 95%; the asset pipeline, the decomposed and converted assets, the translated Lua logic and the port (milestones 2–11) are not started, and there is nothing to run yet — a build will appear as the milestones land. The same source is to run on Linux (the test environment and the only home of the data pipeline) and on Windows x64 (the player). No game data is in the repository: bring your own copy of the game. Engine stability is not a goal — a research artifact, released as-is; the maintainer ships releases and fixes build and release issues."
+}
