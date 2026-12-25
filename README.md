@@ -28,6 +28,8 @@ and the pipelines require both.
 
 What the project set out to do, what is done, and what is still ahead.
 
+**Status, readiness in per cent and the estimate of when each milestone is ready: [PROGRESS.md](PROGRESS.md).**
+
 | # | the milestone | status | progress |
 |---|---|---|---|
 | 1 | **Own game engine** (an independent implementation in Go) | in progress | 95% |
