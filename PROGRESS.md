@@ -1,13 +1,13 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-26** (after wave W170). Everything below is the project's own
+Snapshot: **2026-12-26** (after wave W178). Everything below is the project's own
 work; no game data is in this repository.
 
 **Now:** milestone 1 (the engine) is **95%** — the build runs the title screen,
 the main menu, the intro cutscene and the first gameplay frame on Linux and
 Windows (20 test packages green, gates PASS, Linux + Windows build PASS).  The
-remaining 5% of the engine is the visual-parity gate (MAE 24.26 against the
-reference frame, target **≤ 22**, gap 2.26) and the missing visual content
+remaining 5% of the engine is the visual-parity gate (MAE 24.03 against the
+reference frame, target **≤ 22**, gap 2.03) and the missing visual content
 listed below.  The project as a whole is **~5%** of the estimated workload —
 milestone 1 is one of eleven, and the asset, improvement and port milestones
 are still ahead.
@@ -16,7 +16,7 @@ are still ahead.
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | in progress | **95%** | 2026-12-28 | high | Visual parity: MAE 24.26 → ≤22. Error classes of the reference frame after W170 (sum 18,633,667): floor/ceiling 31.6%, walls 30.5%, foliage 19.2%, sky 8.0%, HUD frame 6.1%, black rectangle 4.6%, HUD portrait 0.06%. Done so far: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail. Missing: per-scanline shade gradient for floor/ceiling/walls (tone), uncovered foliage pixels, sky. 20 test packages, Linux + Windows PASS |
+| 1 | **Own game engine** (independent implementation in Go) | in progress | **95%** | 2026-12-28 | high | Visual parity: MAE 24.03 → ≤22. Error classes of the reference frame after W178 (sum 18,455,388): floor/ceiling 32.0%, walls 29.6%, foliage 19.3%, sky 8.1%, HUD frame 6.2%, black rectangle 4.6%, HUD portrait 0.06%. Done so far: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes. Missing: PE floor/ceiling UV basis (host 2.2-2.8 texel/px vs port 0.03 — the largest single residual, 4.9M), uncovered foliage pixels, sky. 20 test packages, Linux + Windows PASS |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-01 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-04 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-06 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
