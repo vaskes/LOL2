@@ -1,22 +1,24 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-26** (after wave W190). Everything below is the project's own
+Snapshot: **2026-12-26** (after wave W202). Everything below is the project's own
 work; no game data is in this repository.
 
-**Now:** milestone 1 (the engine) is **95%** — the build runs the title screen,
-the main menu, the intro cutscene and the first gameplay frame on Linux and
-Windows (20 test packages green, gates PASS, Linux + Windows build PASS).  The
-remaining 5% of the engine is the visual-parity gate (MAE 23.20 against the
-reference frame, target **≤ 22**, gap 1.20) and the missing visual content
-listed below.  The project as a whole is **~5%** of the estimated workload —
-milestone 1 is one of eleven, and the asset, improvement and port milestones
-are still ahead.
+**Now:** milestone 1 (the engine) is **100% of the acceptance gate** — the build
+runs the title screen, the main menu, the intro cutscene and the first gameplay
+frame on Linux and Windows (20 test packages green, gates PASS, Linux + Windows
+build PASS). The visual-parity gate is met: **MAE 19.61 against the reference
+frame, target ≤ 22, gap 0** (W202, after the floor shade-row fix at W199–W202:
+floor shade row 63 instead of 52, −2 761 072 error sum, top band unchanged).
+Remaining visual residuals are tracked per class (floor, walls, foliage, sky,
+HUD) and will be reduced further.  The project as a whole is **~5%** of the
+estimated workload — milestone 1 is one of eleven, and the asset, improvement
+and port milestones are still ahead.
 
 ## The table
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | in progress | **95%** | 2026-12-28 | high | Visual parity: MAE 23.20 → ≤22. Error classes of the reference frame after W189 (sum 17,820,395): floor/ceiling 29.8%, walls 30.8%, foliage 19.3%, sky 8.4%, HUD frame 6.8%, black rectangle 4.8%, HUD portrait 0.06%. Done so far: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space, floor texture305 mip0. Missing: rock-arch wall material176 (TE829), walls tex304 residual, floor tex305 residual, sky. 20 test packages, Linux + Windows PASS |
+| 1 | **Own game engine** (independent implementation in Go) | **acceptance gate met** | **100%** | 2026-12-26 | high | Visual parity **MAE 19.61 ≤ 22, gap 0** (W202 default SHA 60df4685…, FULL 15,059,323; TOP band 3,403,812/44.32 unchanged). Error classes before the row63 change (W193, sum 17,820,395): floor/ceiling 29.8%, walls 30.8%, foliage 19.3%, sky 8.4%, HUD frame 6.8%, black rectangle 4.8%, HUD portrait 0.06%. Done: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space, floor texture305 mip0, floor shade row63 (0x530000 table, dump byte-identical to port). Residual work tracked: walls shade row, walls tex304 residual, rock-arch material176 (TE829), sky, alpha overlay. 20 test packages, Linux + Windows PASS |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-01 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-04 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-06 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
