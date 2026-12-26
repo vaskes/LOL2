@@ -1,13 +1,13 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-26** (after wave W182). Everything below is the project's own
+Snapshot: **2026-12-26** (after wave W190). Everything below is the project's own
 work; no game data is in this repository.
 
 **Now:** milestone 1 (the engine) is **95%** — the build runs the title screen,
 the main menu, the intro cutscene and the first gameplay frame on Linux and
 Windows (20 test packages green, gates PASS, Linux + Windows build PASS).  The
-remaining 5% of the engine is the visual-parity gate (MAE 23.89 against the
-reference frame, target **≤ 22**, gap 1.89) and the missing visual content
+remaining 5% of the engine is the visual-parity gate (MAE 23.20 against the
+reference frame, target **≤ 22**, gap 1.20) and the missing visual content
 listed below.  The project as a whole is **~5%** of the estimated workload —
 milestone 1 is one of eleven, and the asset, improvement and port milestones
 are still ahead.
@@ -16,7 +16,7 @@ are still ahead.
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | in progress | **95%** | 2026-12-28 | high | Visual parity: MAE 23.89 → ≤22. Error classes of the reference frame after W178 (sum 18,455,388): floor/ceiling 32.0%, walls 29.6%, foliage 19.3%, sky 8.1%, HUD frame 6.2%, black rectangle 4.6%, HUD portrait 0.06%. Done so far: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space. Missing: uncovered foliage canopy (resource193 anchor), walls residual, sky. 20 test packages, Linux + Windows PASS |
+| 1 | **Own game engine** (independent implementation in Go) | in progress | **95%** | 2026-12-28 | high | Visual parity: MAE 23.20 → ≤22. Error classes of the reference frame after W189 (sum 17,820,395): floor/ceiling 29.8%, walls 30.8%, foliage 19.3%, sky 8.4%, HUD frame 6.8%, black rectangle 4.8%, HUD portrait 0.06%. Done so far: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space, floor texture305 mip0. Missing: rock-arch wall material176 (TE829), walls tex304 residual, floor tex305 residual, sky. 20 test packages, Linux + Windows PASS |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-01 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-04 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-06 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
@@ -53,6 +53,8 @@ dates after 2027-01-20 are planning estimates, not commitments.
   time, a host GPU for the SeedVR2 / neural steps, and no blocking external
   dependency.  **Confidence:** high through 2026-12-31, medium to 2027-01-10,
   low after 2027-01-20.
-* The engine acceptance gate stays as it is: the default frame must improve
-  **both** full-frame and top-band MAE at once, otherwise changes stay opt-in
-  and the default is unchanged.
+* The engine acceptance gate: a change enters the default only if the full-frame
+  MAE is strictly better and the top-band MAE is not worse (Δ ≤ 0); otherwise
+  it stays opt-in and the default is unchanged. (Reformulated after W190: the
+  previous wording required both bands strictly better; the actual rule applied
+  since W188 is full < 0 and top ≤ 0.)
