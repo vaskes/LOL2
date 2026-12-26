@@ -12,8 +12,6 @@ listed below.  The project as a whole is **~5%** of the estimated workload —
 milestone 1 is one of eleven, and the asset, improvement and port milestones
 are still ahead.
 
-**Priority.** Milestone 1 (the engine) is the only hard part and the top priority: it is what makes this project different from the original *Lands of Lore*. Milestones 2-6 are routine engineering that was already worked out on *Lands of Lore 1* — the formats and the pipeline are known — so their estimates are low-risk and they do not compete with the engine for priority.
-
 ## The table
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
