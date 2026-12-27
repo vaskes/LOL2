@@ -20,6 +20,11 @@ play the original from your own copy of the game.
 The source tree and the guides — overview, building, asset pipeline, gates, the
 graphics — will be added as the work lands.
 
+**The assets improvement pipelines are shared with [vaskes/LOL](https://github.com/vaskes/LOL).**
+[AssetsImprovementPipelines/](AssetsImprovementPipelines/) is the same directory
+in both repositories — a GitHub Actions workflow mirrors a change in either
+direction.
+
 **Bring your AI agent and a GPU.**  You can do virtually nothing without an
 agent, and virtually nothing with the assets without a GPU — all the processes
 and the pipelines require both.
