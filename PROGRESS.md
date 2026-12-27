@@ -1,6 +1,6 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-27** (after wave W242). Everything below is the project's own
+Snapshot: **2026-12-27** (after wave W246). Everything below is the project's own
 work; no game data is in this repository.
 
 **Now:** milestone 1 (the engine) is **100% of the acceptance gate** — the build
@@ -17,7 +17,7 @@ and port milestones are still ahead.
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | **acceptance gate met** | **100%** | 2026-12-26 | high | Visual parity **MAE 18.98 ≤ 22, gap 0** (W242 default SHA cd8ae5bf…, FULL 14,574,526; TOP band 3,374,950/43.94). Error classes before the row63 change (W193, sum 17,820,395): floor/ceiling 29.8%, walls 30.8%, foliage 19.3%, sky 8.4%, HUD frame 6.8%, black rectangle 4.8%, HUD portrait 0.06%. Done: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space, floor texture305 mip0, floor shade row63 then per-y shade map (0x530000 table). Residual work tracked: walls shade row, walls tex304 residual, rock-arch material176 (TE829), sky, alpha overlay. 20 test packages, Linux + Windows PASS |
+| 1 | **Own game engine** (independent implementation in Go) | **acceptance gate met** | **100%** | 2026-12-26 | high | Visual parity **MAE 18.98 ≤ 22, gap 0** (W246 default SHA 9a86baea…, FULL 14,574,312; TOP band 3,374,736/43.94). Error classes before the row63 change (W193, sum 17,820,395): floor/ceiling 29.8%, walls 30.8%, foliage 19.3%, sky 8.4%, HUD frame 6.8%, black rectangle 4.8%, HUD portrait 0.06%. Done: foliage billboards (16 ODF resources), HUD portrait, wall UV mode2, ceiling row51, alpha tail, per-material mip fixes, PE rational floor/ceiling UV basis with host-camera space, floor texture305 mip0, floor shade row63 then per-y shade map (0x530000 table). Residual work tracked: walls shade row, walls tex304 residual, rock-arch material176 (TE829), sky, alpha overlay. 20 test packages, Linux + Windows PASS |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-01 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-04 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-06 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
