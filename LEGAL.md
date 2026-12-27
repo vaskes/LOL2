@@ -12,9 +12,10 @@ observation of the behaviour of the game, and it is distributed under the
 copyright notice and link to this repository:
 https://github.com/vaskes/LOL2.
 
-The shared `AssetsImprovementPipelines/` directory is the exception: it is
-mirrored from vaskes/LOL and keeps the licence of its home repository, the
-GNU GPL v3 (the `COPYING` there).
+The shared `AssetsImprovementPipelines/` directory is our own work too and
+uses the same scheme — MIT with attribution
+(`AssetsImprovementPipelines/LICENSE`); it is mirrored between vaskes/LOL and
+vaskes/LOL2.
 
 The project is nevertheless a derivative work of the original game in the
 sense of the copyright law: it implements the systems of that game.  The
