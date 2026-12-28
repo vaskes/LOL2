@@ -14,8 +14,8 @@ https://github.com/vaskes/LOL2.
 
 The shared `AssetsImprovementPipelines/` directory is our own work too and
 uses the same scheme — MIT with attribution
-(`AssetsImprovementPipelines/LICENSE`); it is mirrored between vaskes/LOL and
-vaskes/LOL2.
+(`AssetsImprovementPipelines/LICENSE`); it is mirrored between vaskes/LOL,
+vaskes/LOL2 and vaskes/LOL3.
 
 The project is nevertheless a derivative work of the original game in the
 sense of the copyright law: it implements the systems of that game.  The
