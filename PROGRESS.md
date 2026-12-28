@@ -31,7 +31,7 @@ Elapsed: **120 h 25 min (5.02 days)**.
 
 Parallel stream: a second agent (qwen, Ghidra headless) has been doing PE
 reverse-engineering in pools Q001–Q101 — **74 waves accepted** across 25 closed
-pools (Q102–Q105 running); its findings are docs-only and feed the same
+pools (Q098–Q101 in review); its findings are docs-only and feed the same
 rendering model (type table `0x555988`, pipeline order `FUN_004ff86c`, blit
 primitives `0x512948 / 0x514ad0 / 0x50a214 / 0x501e94`, overlay writer
 `0x4f33b7` = 1 byte/px palette index).
