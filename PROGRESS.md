@@ -1,6 +1,6 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-28 16:20 MSK** (after pool 89 / wave W366; pool 90 — W367..W370 — running).
+Snapshot: **2026-12-29 14:15 MSK** (after pool 117 / wave W478; pool 118 — W479..W482 — running).
 Everything below is the project's own work; no game data is in this repository.
 
 **Now:** milestone 1 (the own game engine, independent implementation in Go) is
@@ -11,32 +11,50 @@ now **W322**: MAE **17.2763** on frame06 (FULL 13 268 208, TOP 2 127 943,
 SHA `ee1c157c…`); the second canonical frame (walked scene 2, N63) is at
 MAE **25.3209** (FULL 19 446 415) — still 3.32 above 22. The build runs the
 title screen, the main menu, the difficulty screen, the intro cutscene and the
-first gameplay frame on Linux and Windows (20 test packages green, 856 passing
-tests, gates PASS, Linux + Windows build PASS). Pixel parity is proven so far
-only for the reference frame (L1_DC) and the title movie; every other
-scene/level still has to be verified.
+first gameplay frame on Linux and Windows (20 test packages green, 1 283
+passing test/subtests in 1 083 test functions, gates PASS, Linux + Windows
+build PASS). Pixel parity is proven so far only for the reference frame
+(L1_DC) and the title movie; every other scene/level still has to be verified.
 
-## Speed (2026-12-23 14:00 MSK -> 2026-12-28 16:20 MSK)
+**Since W322 the default has not moved:** pools 103–117 (28 pools in a row) all
+returned an honest no-change (candidates = 0) — no new promotion, scene 2 gap
+unchanged. The reason is now measured: **EMIT7 + TYPE7 writes account for
+6 366 653 error (47.98% of FULL) on frame06 and 7 824 088 (40.23%) on scene 2
+N63**; in those pixels the port paints wall / stone134 / floor instead (72.5%
+of pixels / 83.2% of that error on frame06; 97.1% / 95.2% on scene 2) — a
+coverage/class mismatch, not colour. A static bridge from those PE writes to
+the game assets was not established (the PE records carry no object id/ODF
+index, the producers are only reached through indirect vtable dispatch), and
+runtime capture (gdb / wine32) is blocked in the review container.
 
-Elapsed: **122 h 20 min (5.10 days)**.
+## Speed (2026-12-23 14:00 MSK -> 2026-12-29 14:15 MSK)
+
+Elapsed: **144 h 15 min (6.01 days)**.
 
 | Metric | Total | Per day | Per wave |
 |---|---:|---:|---:|
-| Waves (wave reports `Wxx-report.md`) | **368** (W00..W366 + fix reports) | 72.2 | — |
-| Commits | 486 | 95.3 | — |
-| FINDINGS (F-001..F-2128) | **2128** | 417 | ~5.78 |
-| Go code (excluding tests) | **72 501 lines**, 20 packages | 14 226 | — |
-| Go tests | 67 906 lines, 856 test functions | 13 322 | — |
-| Time per wave | 19.9 min (5-day average) | — | — |
+| Waves (wave reports `Wxx-report.md`) | **478** (W00..W478 + fix reports) | 79.5 | — |
+| Commits | 632 | 105.2 | — |
+| FINDINGS (F-001..F-3279; 3 219 table rows, early historic gaps) | **3279** | 545 | ~6.86 |
+| Go code (excluding tests) | **87 288 lines**, 20 packages, 949 files | 14 524 | — |
+| Go tests | 87 411 lines, 1 083 test functions | 14 545 | — |
+| Time per wave | 18.1 min (6-day average) | — | — |
 
-Parallel stream: a second agent (qwen, Ghidra headless) has been doing PE
-reverse-engineering in pools Q001–Q113 — **90 waves accepted** across 29 closed
-pools (pool 30, Q114–Q117, in review); its findings are docs-only and feed the
-same rendering model (type table `0x555988`, pipeline order `FUN_004ff86c`, blit
-primitives `0x512948 / 0x514ad0 / 0x50a214 / 0x501e94`, overlay writer
-`0x4f33b7` = 1 byte/px palette index; per-pixel EMIT7 path `0x4efcbc` →
-`0x4f10b8` → 128-entry handler table `0x5a49e8` (17 handlers) → mip select
-`0x4f8f64` → shade LUT `0x530000`; MIP-level table `0x5a14cc` by LOD = scale>>18).
+Parallel stream: a second agent (qwen, Ghidra headless) has done PE
+reverse-engineering — **206 waves accepted** in total; the latest closed pool is
+Q58 (Q226–Q229, head `21d9c91`), Q-pool 59 (Q230–Q233) is in work. Its findings
+are docs-only and feed the same rendering model: emitter table `0x555988` =
+render vtable + 0x18 (dispatch `call [vtable+0x18+slot*4]`, 300 call sites;
+slot0 → overlay emitter `0x4113e4`, slot7 → `0x4efcbc` EMIT7/TYPE7);
+span-table builder `0x4f10b8` has exactly 4 static callers (`0x41161b`
+emitter[0], `0x417f06` emitter[1], `0x418093` emitter[2], `0x4f0644` EMIT7) and
+0 pointer references; overlay Form B chain byte-verified end to end: loader
+`0x411310` → `DAT_005b5940` → emitter[0] (desc[0] = 1 overlay flag at
+`0x4115b0`, desc[11] = 0x500 = 1280) → U-axis wrap → dispatch index 1 →
+handler `0x4f33b7` (raw copy); handler table `0x5a49e8` = 128 entries,
+17 handlers; EMIT7 record produced by texture decode `0x41e3a4` (so desc[0] =
+record[0x12] and rec0 bits 14/15 are asset data, bit1 transient); mip select
+`0x4f8f64`, shade LUT `0x530000`.
 
 MAE trajectory (sum of |delta| over 768 000 channel samples of the 640x400 frame):
 
@@ -47,22 +65,25 @@ MAE trajectory (sum of |delta| over 768 000 channel samples of the 640x400 frame
 - 28.12 W303 — 18.8613 (FULL 14 485 456; TOP 3 367 680/43.85)
 - **28.12 W322 (default) — 17.2763** (FULL 13 268 208; TOP 2 127 943/27.7076);
   scene2 N63 25.3209 (FULL 19 446 415; TOP 2 619 448/34.1074)
+- 29.12 W478 — **unchanged** (default W322; 28 pools in a row honest no-change)
 
-Since the gate, 164 waves were closed: FULL fell from 14 551 018 to
-13 268 208 (**-1 282 810, -8.8%**), MAE -1.67, 735 new FINDINGS, **2 more
+Since the gate, 274 waves were closed: FULL fell from 14 551 018 to
+13 268 208 (**-1 282 810, -8.8%**), MAE -1.67, 1 151 new FINDINGS, **2 more
 promotions into the default frame** (W303 promoted W300-ID1; W322 promoted
 W320-ID1 sky-overlay x640) — 7 promotions in total since the gate (W218, W234,
-W242, W246, W266, W303, W322).
+W242, W246, W266, W303, W322). In the last 28 pools the residual work reached
+an information wall: the dominant error was attributed to EMIT7/TYPE7 and the
+static bridge to assets was proven absent (honest NE).
 
 ## Milestone 1 (engine): subsystem status
 
 | Engine block | Weight | Done | Measured basis |
 |---|---:|---:|---|
 | Reference frame render L1_DC (gate) | 30% | 100% | MAE 17.2763 <= 22; W322 (28.12) |
-| Render residual + other scenes/levels | 15% | ~50% | second canonical frame scene2 N63 25.3209 vs target 22; overlay layer PE == port 251 520/251 520 px; post-overlay compositor/surface path mapped (no fullscreen blit; interleaved surface/EMIT7 stream); residual at default W322 by last writer, frame06: EMIT7 5 082 096 (38.30%), walls 4 104 213 (30.93%), floor 1 951 981 (14.71%), type7 1 284 557 (9.68%), overlay survivors 823 405 (6.21%), outside 21 956 (0.17%); scene2: EMIT7 6 785 402, floor 6 164 599, walls 4 821 107, type7 1 038 686; W363 runtime per-pixel EMIT7 partial: covered 48 474/73 344 (66.09%) f06, 63 793/89 538 (71.25%) s2, pe_none 24 870/25 745; runtime table 0x5a49e8 = 128 dword entries (static == runtime, 17 handlers); runtime shade LUT 0x530000 == CDCACHE.MIX[0x1D6C:+0x4200] == port r.shades (Q058/W343 attribution mismatch reported) |
+| Render residual + other scenes/levels | 15% | ~50% | second canonical frame scene2 N63 25.3209 vs target 22; overlay layer PE == port 251 520/251 520 px; post-overlay compositor/surface path mapped (no fullscreen blit; interleaved surface/EMIT7 stream); residual at default W322 by last writer, frame06: EMIT7 5 082 096 (38.30%), walls 4 104 213 (30.93%), floor 1 951 981 (14.71%), type7 1 284 557 (9.68%), overlay survivors 823 405 (6.21%), outside 21 956 (0.17%); scene2: EMIT7 6 785 402, floor 6 164 599, walls 4 821 107, type7 1 038 686; EMIT7+TYPE7 = 6 366 653 (47.98%) f06 / 7 824 088 (40.23%) s2; by port bucket those pixels are wall/stone134/floor (f06 72.5% px/83.2% err; s2 97.1%/95.2%), proxy 4 ODF only 990/114 px; PE↔ODF bridge NE (no object id in PE logs), EMIT7/TYPE7 producer chain NE (only indirect dispatch in table 0x555988: slot0 emitter[0], slot7 0x4efcbc; 0 e8-callers of either); runtime table 0x5a49e8 = 128 dword entries (17 handlers); runtime shade LUT 0x530000 == CDCACHE.MIX[0x1D6C:+0x4200] == port r.shades; overlay Form B chain byte-verified (emitter[0] desc[0]=1/desc[11]=1280 → dispatch idx1 → handler 0x4f33b7) |
 | Data and formats (MIX, LCW, VQA, levels, TE/ODF, text, items, saves, audio bank) | 15% | ~95% | 88 MIX archives scanned; title 237/237 frames, MAE 0.0; 15 levels; 170 items; TRR / 404 speech cues |
 | Script VM | 10% | ~98% | 32 observed opcodes, 173 cases, **169 implemented, 4 missing**; all 15 levels; 35 transitions / 72 commands; 60 Hz |
-| Gameplay (motion, collision, combat, use, vitals, inventory, dialogs/prompts, transitions, save/load, actors) | 15% | ~75% | `internal/gameplay` grows with each render wave; 840 tests; part of the actor AI/motion and collision semantics is still hypothesis/no-op; text/dialogue mapping not found (Q13) |
+| Gameplay (motion, collision, combat, use, vitals, inventory, dialogs/prompts, transitions, save/load, actors) | 15% | ~75% | `internal/gameplay` grows with each render wave; all 1 083 test functions green; part of the actor AI/motion and collision semantics is still hypothesis/no-op; text/dialogue mapping not found (Q13) |
 | Menu / title / difficulty / intro | 5% | ~90% | `menu`, `difficulty`, `cutscene` (LOLG.VQA 3576 frames, 15 fps), `title` |
 | Audio | 5% | ~50% | bank, IMA/AUD decode, W90 mixer, WAV export exist; **output to the sound device is not wired** (`ebiten/audio` is not used) |
 | End-to-end run of 15 levels / full scenario | 5% | ~20% | only the L1_DC -> L3_DH -> L4_HJ chain is checked via the bot; no full playthrough yet |
@@ -71,25 +92,32 @@ W242, W246, W266, W303, W322).
 
 1. Pixel parity beyond the reference frame: scene 2 (walked N63) is at 25.32,
    needs 22; other gameplay scenes/levels and HUD states are not measured yet.
-2. Residual error: the remaining 13.27M FULL on frame06 sits in **content of the
-   render pipeline** — EMIT7 ODF billboards 38.3%, walls 30.9%, floor 14.7%,
-   type7 9.7%, overlay survivors 6.2%. Pool 89 (W363–W366) captured the EMIT7
-   per-pixel path at runtime only partially (covered 66.09% f06 / 71.25% s2;
-   eq 1.1–1.3%, neq 79.2%/93.7%, pe_none 24 870/25 745, err 47.6%/56.4% of
-   EMIT7 error), confirmed mip `0x4f8f64` and the shade LUT (runtime == port
-   `r.shades`), and found the handler table `0x5a49e8` has 128 entries / 17
-   handlers. Pool 90 (W367–W370) does the full write/palette capture.
+2. Residual error: the remaining 13.27M FULL on frame06 is content of the render
+   pipeline — EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay
+   survivors 6.2%. The last 28 pools proved that the EMIT7/TYPE7 share
+   (47.98% f06 / 40.23% s2) is a **coverage/class** problem: the PE writes
+   those spans through a 17-handler per-span pipeline (`0x5a49e8`) that the
+   port does not have (the port paints wall/stone134/floor there). What blocks
+   a fix is the missing link from PE objects to assets: the PE records carry no
+   object id / ODF index (static bridge NE), the record fields are set from
+   texture data by `0x41e3a4` (asset-dependent), and the producer is reached
+   only through an indirect vtable call (`0x555988`). Pool 118 (W479–W482)
+   analyses the 300 dispatch call sites of that table to find who selects
+   slot7 (EMIT7/TYPE7) and whether the slot is statically derivable.
 3. Script: 4 missing cases; dialogue/text linkage (Q13) still open.
 4. Gameplay semantics: actor AI movement/pathfinding, collision formulas and
    some use/dialog paths are hypothesis/no-op; actor rendering is present (W72).
 5. Audio output to the device on top of the decoder/mixer.
 6. End-to-end scenario over all 15 levels plus save/load round-trip parity.
+7. Runtime capture (gdb / wine32-stable) is not available in the review
+   container; the host has gdb/wine32-stable/Xvfb — moving the EMIT7/TYPE7
+   capture there is the fallback if the static route stays closed.
 
 ## The table
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | **in progress** | **~81%** | 2026-12-30 .. 2027-01-05 | medium | Acceptance: **full pixel parity across all scenes**. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA assumes the current pace (~45 min per 4-wave pool), the two-agent setup and 14–20 more pools |
+| 1 | **Own game engine** (independent implementation in Go) | **in progress** | **~81%** | 2027-01-05 .. 2027-01-15 | medium-low | Acceptance: **full pixel parity across all scenes**. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32, unchanged since W322). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA shifted from 2026-12-30..2027-01-05: the last 28 pools (103–117) produced no promotion because the dominant residual (EMIT7+TYPE7, 48%/40%) needs either the asset bridge (static NE so far) or a runtime capture on the host |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-02 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-05 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
@@ -110,7 +138,7 @@ W242, W246, W266, W303, W322).
 | 10 | in-game animations improvement via neural networks | not started | 0% | 2027-02-13 | low | Per-frame GFX improvement, timing preserved |
 | 11 | **Port to UE5.9 or other game engines** | not started | 0% | 2027-03-16 | low | The engine and the data tree are the blueprint; the port is new work |
 
-**Project overall: ~6%** of the estimated workload.  **Optimistic finish of the
+**Project overall: ~6%** of the estimated workload. **Optimistic finish of the
 whole list: ~2027-03**; the dates after 2027-01-21 are planning estimates, not
 commitments.
 
@@ -120,11 +148,12 @@ commitments.
   weights are the estimated effort share of each block. The gate (MAE <= 22 on
   the reference frame) is measured; the other percentages are estimates backed
   by the measured anchors listed in the block table.
-* **ETA** counts from 2026-12-28 and assumes the current pace (~45 min per
+* **ETA** counts from 2026-12-29 and assumes the current pace (~45 min per
   4-wave pool, two agents: Go/runtime streams + PE RE stream) and no blocking
-  RE dead ends. Pool 90 (W367–W370) does the full EMIT7 write/palette capture;
-  the residual work may take longer if the remaining classes turn out to be
-  formula-level rather than table-level.
+  RE dead ends. Pool 118 (W479–W482) analyses the dispatch sites of the
+  emitter table (who selects slot7 = EMIT7/TYPE7); if that and the port
+  material diagnostics stay honest NE, the residual EMIT7/TYPE7 work moves to a
+  runtime capture on the host (gdb / wine32), which may take longer.
 * **Project overall** weights each milestone by its estimated effort (in days):
   1 — 5, 2 — 4, 3 — 2.5, 4 — 5, 5 — 3, 6 — 3, 7 — 7, 8 — 1.5, 9 — 8, 10 — 6,
   11 — 20; total ~65 days, ~4.05 done => ~6%.
