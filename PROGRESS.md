@@ -24,8 +24,14 @@ N63**; in those pixels the port paints wall / stone134 / floor instead (72.5%
 of pixels / 83.2% of that error on frame06; 97.1% / 95.2% on scene 2) — a
 coverage/class mismatch, not colour. A static bridge from those PE writes to
 the game assets was not established (the PE records carry no object id/ODF
-index, the producers are only reached through indirect vtable dispatch), and
-runtime capture (gdb / wine32) is blocked in the review container.
+index, the producers are only reached through indirect vtable dispatch).
+Runtime capture is **not** blocked: the game is launched and its memory dumped
+on the workstation host (Wine32 + GDB + own Xvfb :98, driven over ssh from the
+executor's sandbox, where gdb/wine32 themselves are absent). It was used
+repeatedly through W419 (29.12 02:17 MSK — per-store EMIT7 maps, handler table
+0x5a49e8, shade LUT 0x530000); for W455–W478 the executor's reports said
+"RUNTIME BLOCKED" without taking the host route — that claim is inaccurate and
+is corrected by the next pools.
 
 ## Speed (2026-12-23 14:00 MSK -> 2026-12-29 14:15 MSK)
 
@@ -109,15 +115,18 @@ static bridge to assets was proven absent (honest NE).
    some use/dialog paths are hypothesis/no-op; actor rendering is present (W72).
 5. Audio output to the device on top of the decoder/mixer.
 6. End-to-end scenario over all 15 levels plus save/load round-trip parity.
-7. Runtime capture (gdb / wine32-stable) is not available in the review
-   container; the host has gdb/wine32-stable/Xvfb — moving the EMIT7/TYPE7
-   capture there is the fallback if the static route stays closed.
+7. Runtime capture works and is the fallback: Wine32 + GDB on the workstation
+   host (gdb, wine32-stable, own Xvfb :98 over ssh — used up to W419, last
+   dump 29.12 02:17 MSK). Waves W455–W478 reported "RUNTIME BLOCKED" because
+   the executor's sandbox has no gdb/wine32 and the host ssh route was not
+   taken in those waves; the next pools return to the host capture
+   (per-store EMIT7/TYPE7 + handler/desc fields on the chosen pixels).
 
 ## The table
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | **in progress** | **~81%** | 2027-01-05 .. 2027-01-15 | medium-low | Acceptance: **full pixel parity across all scenes**. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32, unchanged since W322). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA shifted from 2026-12-30..2027-01-05: the last 28 pools (103–117) produced no promotion because the dominant residual (EMIT7+TYPE7, 48%/40%) needs either the asset bridge (static NE so far) or a runtime capture on the host |
+| 1 | **Own game engine** (independent implementation in Go) | **in progress** | **~81%** | 2027-01-05 .. 2027-01-15 | medium-low | Acceptance: **full pixel parity across all scenes**. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32, unchanged since W322). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA shifted from 2026-12-30..2027-01-05: the last 28 pools (103–117) produced no promotion because the dominant residual (EMIT7+TYPE7, 48%/40%) needs either the asset bridge (static NE so far) or the runtime capture route (works on the workstation host: Wine32 + GDB over ssh, used up to W419; wrongly reported as blocked in W455–W478) |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-02 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-05 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
@@ -151,9 +160,10 @@ commitments.
 * **ETA** counts from 2026-12-29 and assumes the current pace (~45 min per
   4-wave pool, two agents: Go/runtime streams + PE RE stream) and no blocking
   RE dead ends. Pool 118 (W479–W482) analyses the dispatch sites of the
-  emitter table (who selects slot7 = EMIT7/TYPE7); if that and the port
-  material diagnostics stay honest NE, the residual EMIT7/TYPE7 work moves to a
-  runtime capture on the host (gdb / wine32), which may take longer.
+  emitter table (who selects slot7 = EMIT7/TYPE7) and the port materials under
+  the EMIT7/TYPE7 pixels; from pool 119 the residual work goes back to the
+  runtime capture on the workstation host (Wine32 + GDB over ssh, already used
+  up to W419) instead of treating it as blocked.
 * **Project overall** weights each milestone by its estimated effort (in days):
   1 — 5, 2 — 4, 3 — 2.5, 4 — 5, 5 — 3, 6 — 3, 7 — 7, 8 — 1.5, 9 — 8, 10 — 6,
   11 — 20; total ~65 days, ~4.05 done => ~6%.
