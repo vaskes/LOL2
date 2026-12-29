@@ -1,54 +1,62 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-29 14:15 MSK** (after pool 117 / wave W478; pool 118 — W479..W482 — running).
+Snapshot: **2026-12-29 16:35 MSK** (after pool 120 / wave W490; pool 121 — W491..W494 — active: start of milestone 2).
 Everything below is the project's own work; no game data is in this repository.
 
-**Now:** milestone 1 (the own game engine, independent implementation in Go) is
-**~81% done** (weighted estimate, measured anchors below). Its acceptance
-criterion is **full pixel parity across all scenes**: the earlier gate
-(MAE <= 22 on the single reference gameplay frame) is met and the default is
-now **W322**: MAE **17.2763** on frame06 (FULL 13 268 208, TOP 2 127 943,
-SHA `ee1c157c…`); the second canonical frame (walked scene 2, N63) is at
-MAE **25.3209** (FULL 19 446 415) — still 3.32 above 22. The build runs the
-title screen, the main menu, the difficulty screen, the intro cutscene and the
-first gameplay frame on Linux and Windows (20 test packages green, 1 283
-passing test/subtests in 1 083 test functions, gates PASS, Linux + Windows
-build PASS). Pixel parity is proven so far only for the reference frame
-(L1_DC) and the title movie; every other scene/level still has to be verified.
+**Now (priority changed on 29.12.2026):** milestone 1 (the own game engine,
+independent implementation in Go) **pixel parity is PAUSED at a plateau** and
+**milestone 2 "the engine works as a whole" (functional completeness) is the
+active priority**. The M1 result is frozen: the gate (MAE <= 22 on the single
+reference gameplay frame) is met and the default stays **W322**: MAE **17.2763**
+on frame06 (FULL 13 268 208, TOP 2 127 943, SHA ee1c157c…); the second
+canonical frame (walked scene 2, N63) is at MAE **25.3209** (FULL 19 446 415)
+— 3.32 above 22. Pools 103–120 (18 pools in a row) returned an honest no-change
+(candidates = 0): the levers that do not need new runtime data are exhausted.
+The pixel baseline is kept as a **non-regression gate ("not worse")** on every
+milestone 2 wave: frame06 FULL <= 13 268 208 / TOP <= 2 127 943, scene2 N63
+FULL <= 19 446 415 / TOP <= 2 619 448, walk W290 N1..111 exact, cascade exact.
 
-**Since W322 the default has not moved:** pools 103–117 (28 pools in a row) all
-returned an honest no-change (candidates = 0) — no new promotion, scene 2 gap
-unchanged. The reason is now measured: **EMIT7 + TYPE7 writes account for
-6 366 653 error (47.98% of FULL) on frame06 and 7 824 088 (40.23%) on scene 2
-N63**; in those pixels the port paints wall / stone134 / floor instead (72.5%
-of pixels / 83.2% of that error on frame06; 97.1% / 95.2% on scene 2) — a
-coverage/class mismatch, not colour. A static bridge from those PE writes to
-the game assets was not established (the PE records carry no object id/ODF
-index, the producers are only reached through indirect vtable dispatch).
+Why the switch: the engine still does not run as a whole. It builds and shows
+the title screen, the main menu, the difficulty screen, the intro cutscene and
+the first gameplay frame on Linux and Windows (20 test packages green, 1 299
+passing test/subtests in 1 098 test functions, gates PASS, Linux + Windows
+build PASS), but `internal/bot/gameplay_stub.go` is still the W19 placeholder
+("not implemented yet"), part of the menu screens exist only as action codes
+(W14), `internal/script/vm.go` calls an unimplemented handler skeleton,
+combat kind 2 is not implemented, the region/collision transition in
+`internal/gameplay/entities.go` is explicitly not implemented, audio output to
+the sound device is not wired, and 401 of 626 files in `internal/gameplay` are
+pixel-wave tests. Milestone 2 acceptance: an end-to-end deterministic run
+(title -> menu -> difficulty -> intro -> New Game -> gameplay screen -> movement
+-> interaction -> inventory -> save/load round-trip -> level transition -> exit)
+with state hashes and behavioural comparison against the oracle, not pixels.
+Pixel parity returns as milestone 3 on top of a working engine.
+
 Runtime capture is **not** blocked: the game is launched and its memory dumped
 on the workstation host (Wine32 + GDB + own Xvfb :98, driven over ssh from the
-executor's sandbox, where gdb/wine32 themselves are absent). It was used
-repeatedly through W419 (29.12 02:17 MSK — per-store EMIT7 maps, handler table
-0x5a49e8, shade LUT 0x530000); for W455–W478 the executor's reports said
-"RUNTIME BLOCKED" without taking the host route — that claim is inaccurate and
-is corrected by the next pools.
+executor's sandbox, where gdb/wine32 themselves are absent). It was used in
+W419, then redone properly in W487 (nohup, exact per-BP totals f06
+59/42/3776/3780/2621/0/97, walk 61/37/3397/3429/2687/0/89, all keys 5466/5152,
+raw dumps; EMIT7 is called only from site 0x4ab29b in the captured frames);
+it stays a standard tool for milestone 2 too.
 
-## Speed (2026-12-23 14:00 MSK -> 2026-12-29 14:15 MSK)
+## Speed (2026-12-23 14:00 MSK -> 2026-12-29 16:35 MSK)
 
-Elapsed: **144 h 15 min (6.01 days)**.
+Elapsed: **146 h 35 min (6.11 days)**.
 
 | Metric | Total | Per day | Per wave |
 |---|---:|---:|---:|
-| Waves (wave reports `Wxx-report.md`) | **478** (W00..W478 + fix reports) | 79.5 | — |
-| Commits | 632 | 105.2 | — |
-| FINDINGS (F-001..F-3279; 3 219 table rows, early historic gaps) | **3279** | 545 | ~6.86 |
-| Go code (excluding tests) | **87 288 lines**, 20 packages, 949 files | 14 524 | — |
-| Go tests | 87 411 lines, 1 083 test functions | 14 545 | — |
-| Time per wave | 18.1 min (6-day average) | — | — |
+| Waves (wave reports `Wxx-report.md`) | **490** (W00..W490 + fix reports, 492 files) | 80.2 | — |
+| Commits | 647 | 105.9 | — |
+| FINDINGS (F-001..F-3399; 3 339 table rows, early historic gaps) | **3399** | 556 | ~6.94 |
+| Go code (excluding tests) | **88 821 lines**, 20 packages, 292 source files | 14 536 | — |
+| Go tests | 89 475 lines, 1 098 test functions, 681 test files | 14 640 | — |
+| Time per wave | 17.9 min (6-day average) | — | — |
 
 Parallel stream: a second agent (qwen, Ghidra headless) has done PE
-reverse-engineering — **206 waves accepted** in total; the latest closed pool is
-Q58 (Q226–Q229, head `21d9c91`), Q-pool 59 (Q230–Q233) is in work. Its findings
+reverse-engineering — **214 waves accepted** in total; the latest closed pool is
+Q60 (Q234–Q237, head `d007773`), Q-pool 61 (Q238–Q241) is in work. qwen stays
+on the static PE pixel/emit stream (it feeds the milestone 3 backlog). Its findings
 are docs-only and feed the same rendering model: emitter table `0x555988` =
 render vtable + 0x18 (dispatch `call [vtable+0x18+slot*4]`, 300 call sites;
 slot0 → overlay emitter `0x4113e4`, slot7 → `0x4efcbc` EMIT7/TYPE7);
@@ -71,15 +79,17 @@ MAE trajectory (sum of |delta| over 768 000 channel samples of the 640x400 frame
 - 28.12 W303 — 18.8613 (FULL 14 485 456; TOP 3 367 680/43.85)
 - **28.12 W322 (default) — 17.2763** (FULL 13 268 208; TOP 2 127 943/27.7076);
   scene2 N63 25.3209 (FULL 19 446 415; TOP 2 619 448/34.1074)
-- 29.12 W478 — **unchanged** (default W322; 28 pools in a row honest no-change)
+- 29.12 W490 — **unchanged** (default W322; pools 103–120, 18 pools in a row honest no-change)
 
-Since the gate, 274 waves were closed: FULL fell from 14 551 018 to
-13 268 208 (**-1 282 810, -8.8%**), MAE -1.67, 1 151 new FINDINGS, **2 more
-promotions into the default frame** (W303 promoted W300-ID1; W322 promoted
-W320-ID1 sky-overlay x640) — 7 promotions in total since the gate (W218, W234,
-W242, W246, W266, W303, W322). In the last 28 pools the residual work reached
-an information wall: the dominant error was attributed to EMIT7/TYPE7 and the
-static bridge to assets was proven absent (honest NE).
+After the gate, FULL fell from 14 551 018 to 13 268 208 (**-1 282 810,
+-8.8%**), MAE -1.67, 1 151 new FINDINGS, **2 more promotions into the default
+frame** (W303 promoted W300-ID1; W322 promoted W320-ID1 sky-overlay x640) — 7
+promotions in total since the gate (W218, W234, W242, W246, W266, W303, W322).
+In pools 103–120 the residual work reached an information wall: the dominant
+error was attributed to EMIT7/TYPE7 and the static bridge to assets was proven
+absent (honest NE). W487 (runtime redo) finally measured the per-breakpoint
+counts and showed EMIT7 is reached only through one dispatch site (0x4ab29b)
+in the captured frames, with the record fields set from texture data.
 
 ## Milestone 1 (engine): subsystem status
 
@@ -126,7 +136,8 @@ static bridge to assets was proven absent (honest NE).
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left / basis |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** (independent implementation in Go) | **in progress** | **~81%** | 2027-01-05 .. 2027-01-15 | medium-low | Acceptance: **full pixel parity across all scenes**. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32, unchanged since W322). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA shifted from 2026-12-30..2027-01-05: the last 28 pools (103–117) produced no promotion because the dominant residual (EMIT7+TYPE7, 48%/40%) needs either the asset bridge (static NE so far) or the runtime capture route (works on the workstation host: Wine32 + GDB over ssh, used up to W419; wrongly reported as blocked in W455–W478) |
+| 1 | **Own game engine** (independent implementation in Go) — *pixel parity* | **paused at plateau** | **~81%** | returns after milestone 2 | medium-low | Acceptance: **full pixel parity across all scenes**. PAUSED 29.12.2026: default W322 frozen, pools 103–120 honest no-change; kept as a non-regression gate ("not worse") on every milestone 2 wave. Gate met on the reference frame: default W322 MAE 17.2763 <= 22 (SHA ee1c157c…, FULL 13 268 208; TOP band 2 127 943/27.71); scene2 N63 25.3209 (gap +3.32, unchanged since W322). Remaining: parity on other scenes/levels, residual content (EMIT7 38.3%, walls 30.9%, floor 14.7%, type7 9.7%, overlay 6.2%), 4 script cases + dialogue text, actor AI/collision semantics, audio device output, full 15-level run. ETA shifted from 2026-12-30..2027-01-05: the last 28 pools (103–117) produced no promotion because the dominant residual (EMIT7+TYPE7, 48%/40%) needs either the asset bridge (static NE so far) or the runtime capture route (works on the workstation host: Wine32 + GDB over ssh, used up to W419; wrongly reported as blocked in W455–W478) |
+| 1-M2 | **The engine works as a whole** (functional completeness) — *active* | **in progress** | ~55% | 2027-01-10 | medium | Acceptance: end-to-end deterministic run (title -> menu -> difficulty -> intro -> New Game -> gameplay screen -> movement -> interaction -> inventory -> save/load round-trip -> level transition -> exit), state hashes + behavioural oracle comparison, not pixels. First pool 121: W491 functional coverage audit + prioritized backlog; W492/W493 first functional gaps; W494 end-to-end smoke. Known gaps: gameplay_stub (W19 placeholder), menu screens as action codes only (W14), script/vm.go handler skeleton (4 script cases missing), combat kind 2, region/collision transition not implemented, audio output to device not wired, no full playthrough |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | 0% | 2027-01-02 | medium | All containers (88 MIX, 15 levels, graphics, audio, animations) unpacked into per-asset files of the original formats; the engine already reads the formats, this milestone makes the pipeline and the file tree |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | 0% | 2027-01-05 | medium | The engine switched from the original containers to the decomposed tree, byte-identical output |
 | 4 | **Assets conversion to modern file formats** | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree built from the decomposed assets |
