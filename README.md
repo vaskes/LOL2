@@ -18,7 +18,8 @@ play the original from your own copy of the game.
 
 **I want to develop.**  The repository is at the first milestone — the engine.
 The source tree and the guides — overview, building, asset pipeline, gates, the
-graphics — will be added as the work lands.
+graphics — will be added as the work lands.  Why the engine is in Go, and how
+the software renderer is blitted into Ebitengine: [Why Go](docs/WHY-GO.md).
 
 **The assets improvement pipelines are shared with [vaskes/LOL](https://github.com/vaskes/LOL) and [vaskes/LOL3](https://github.com/vaskes/LOL3).**
 [AssetsImprovementPipelines/](AssetsImprovementPipelines/) is the same directory
