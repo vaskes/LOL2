@@ -1,6 +1,6 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-30 15:40 MSK** (after pool 134 / wave W548; pool 135, W549–W552, in work).
+Snapshot: **2026-12-30 16:45 MSK** (pool 135 closed and accepted, W549–W552; pool 136, W553–W556, in work; a second, smaller track on audio output started).
 Everything here is the project's own work; no game data is in this repository.
 
 **In one line:** pixel parity (milestone 1) is paused at its plateau; the active work is milestone 2 — making the engine work as a whole.
@@ -10,7 +10,7 @@ Everything here is the project's own work; no game data is in this repository.
 | # | Milestone | Status | Done | ETA | Confidence | What is left |
 |---|---|---|---:|---|---|---|
 | 1 | **Own game engine** — pixel parity | paused at plateau | ~81% | after milestone 2 | medium-low | Gate met on the reference frame (MAE 17.28, target 22); scene 2 at 25.32. Paused since W322, kept as a non-regression gate on every milestone-2 wave. Left: parity on the other scenes and levels |
-| 1-M2 | **The engine works as a whole** — functional completeness | in progress | ~60% | 2027-01-10 | medium | End-to-end deterministic run with state hashes. 14 pools closed: audit, fixes, 8 renderer-mechanism pools. 8 of 30 tracked renderer pieces implemented, 20 partial, 2 notes only |
+| 1-M2 | **The engine works as a whole** — functional completeness | in progress | ~61% | 2027-01-10 | medium | End-to-end deterministic run with state hashes. 15 pools closed: audit, fixes, 9 renderer-mechanism pools. 8 of 30 tracked renderer pieces implemented, 20 partial, 2 notes only |
 | 2 | Assets extraction and decomposition in the original file formats | not started | 0% | 2027-01-02 | medium | All containers unpacked into per-asset files of the original formats |
 | 3 | Engine runs on the decomposed assets (ours) | not started | 0% | 2027-01-05 | medium | Engine switched to the decomposed tree, byte-identical output |
 | 4 | Assets conversion to modern file formats | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree |
@@ -41,18 +41,18 @@ Everything here is the project's own work; no game data is in this repository.
 | Script VM | 10% | ~98% | 32 opcodes, 173 cases, 169 implemented, 4 missing; all 15 levels; 60 Hz |
 | Gameplay (motion, collision, combat, use, vitals, inventory, dialogs, transitions, save/load, actors) | 15% | ~75% | grows with every render wave; 1 272 tests green; part of actor AI, motion and collision still hypothesis |
 | Menu / title / difficulty / intro | 5% | ~90% | title, menu, difficulty, intro cutscene (3 576 frames, 15 fps) |
-| Audio | 5% | ~50% | decode, mixer and WAV export exist; no output to the sound device |
+| Audio | 5% | ~52% | decode, mixer and WAV export exist; output to the sound device is being added now (own PCM core + device sink) |
 | End-to-end run of all 15 levels | 5% | ~20% | only a short level chain is checked by the bot; no full playthrough |
 
 ## Speed
 
 | Last 7 days (23.12 -> 30.12) | Total |
 |---|---:|
-| Waves | 549 |
-| Commits | 744 |
-| Findings recorded | 3 995 |
-| Go code | 93 977 lines, 20 packages |
-| Go tests | 95 999 lines, 1 272 test functions |
+| Waves | 552 (plus 270 research/audit waves, merged in) |
+| Commits | 1 048 |
+| Findings recorded | 4 035 |
+| Go code | 94 332 lines, 20 packages |
+| Go tests | 97 325 lines, 1 320 test functions |
 | Time per wave | 18.5 min |
 
 ## What is left in the engine
