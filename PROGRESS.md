@@ -1,16 +1,16 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-31 03:45 MSK** (DS: pool 144 (G1 actors) ACTIVE — W585 REA audit accepted (F-4365), W586–W588 PENDING; qwen: QP5 audio CLOSED — QW017–QW020 done, QW020 accepted; **QP20 Script VM ACTIVE** (QW077–QW080 PENDING); last full go-test accept 1 675 pass / 0 fail / 0 skip. Six plans fixed ahead: **GAMEPLAY-PLAN** (DS) — pools 144–154 / W585–W628; **RENDER-PLAN** (DS) — pools 155–167 / W629–W680 (8 render remainder pieces + other scenes and 15 levels, target pixel parity MAE ≤ 22 on frame06 and scene2; starts after pool 154); **SCRIPT-PLAN** (qwen) — pools QP20–QP22 / QW077–QW088 (4 missing VM cases to confirm in corpus A, manifest 37 vs 32, coverage of 15 levels; runs right after QP5 by operator's decision 31.12); **AUDIO-PLAN** (qwen) — pools QP6–QP11 / QW021–QW044; **FRONTEND-PLAN** (qwen) — pools QP12–QP16 / QW045–QW064; **DATA-PLAN** (qwen) — pools QP17–QP19 / QW065–QW076).
+Snapshot: **2026-12-31 03:50 MSK** (DS: pool 144 (G1 actors) ACTIVE — W585 and W586 DONE (F-4365 / F-4375), W587–W588 PENDING; qwen: QP5 audio CLOSED, **QP20 Script VM ACTIVE** (QW077–QW080 PENDING); last full go-test accept 1 675 pass / 0 fail / 0 skip. **Seven plans fixed ahead:** **GAMEPLAY-PLAN** (DS) — pools 144–154 / W585–W628; **RENDER-PLAN** (DS) — pools 155–167 / W629–W680 (8 render remainder pieces + other scenes and 15 levels, MAE ≤ 22 on frame06 and scene2; starts after pool 154); **PIXEL-PLAN** (DS) — pools 168–175 / W681–W712 (pixel identity = byte-exact SHA match, MAE 0.0, on frame06, scene2, L1_DC states and all 15 levels; starts after pool 167); **SCRIPT-PLAN** (qwen) — pools QP20–QP22 / QW077–QW088 (active); **AUDIO-PLAN** (qwen) — pools QP6–QP11 / QW021–QW044; **FRONTEND-PLAN** (qwen) — pools QP12–QP16 / QW045–QW064; **DATA-PLAN** (qwen) — pools QP17–QP19 / QW065–QW076). **Honest correction (31.12):** «Reference frame render (gate) — 100%» means ONE reference frame of ONE level (L1 frame06, W322: MAE 17.28 ≤ 22), not full-game pixel identity — the priority was switched from pixel identity to engine completeness; the full pixel-identity plan is PIXEL-PLAN. **QFIX documentation debt** is tracked in the TODO block below.
 Everything here is the project's own work; no game data is in this repository.
 
-**In one line:** pixel parity (milestone 1) is paused at its plateau but is now fully planned (RENDER-PLAN, DS pools 155–167); the active work is milestone 2 — making the engine work as a whole — with both tracks planned ahead into pools and subtasks: DS runs the Gameplay block (pool 144 active) and will then run the Render block; qwen runs the Script VM block (QP20 active) and then audio, front-end (menu/title/difficulty/intro) and data/formats coverage.
+**In one line:** pixel parity (milestone 1) is paused — the priority was switched from pixel identity to engine completeness; the gate is passed for ONE reference frame of ONE level only (L1 frame06, MAE 17.28 ≤ 22), not for the whole game. The active work is milestone 2 — making the engine work as a whole: DS runs the Gameplay block (pool 144 active) and will then run the Render block (RENDER-PLAN, 155–167) and the Pixel-identity block (PIXEL-PLAN, 168–175); qwen runs the Script VM block (QP20 active) and then audio, front-end (menu/title/difficulty/intro) and data/formats coverage. All blocks are planned ahead as pools and waves.
 
 ## Progress
 
 | # | Milestone | Status | Done | ETA | Confidence | What is left |
 |---|---|---|---:|---|---|---|
-| 1 | **Own game engine** — pixel parity | paused at plateau; planned (RENDER-PLAN) | ~81% | after pool 154 | medium-low | Gate met on the reference frame (MAE 17.28, target 22); scene 2 at 25.32 (gap +3.32). Paused since W322, kept as a non-regression gate on every milestone-2 wave. Left: 8 render-remainder pieces + other scenes and 15 levels — **docs/RENDER-PLAN.md, DS pools 155–167 (W629–W680)**, target MAE ≤ 22 on frame06 and scene2, strict promotion W300 |
-| 1-M2 | **The engine works as a whole** — functional completeness | in progress | ~62% | 2027-01-12 | medium | End-to-end deterministic run with state hashes. Renderer mechanisms (pools 121–143) + Gameplay block (pools 144–154, pool 144 active) + Script VM block (QP20–QP22) + Audio block (QP6–QP11) + Front-end (QP12–QP16) + Data (QP17–QP19) + Render block (155–167). 8 of 30 tracked renderer pieces implemented, 18 partial, 2 notes only, 2 in the last slice |
+| 1 | **Own game engine** — pixel parity | paused at plateau (priority switched from pixel identity to engine completeness); fully planned | ~81% (includes the single-frame gate as the 30% block — see honest note below) | after pool 167 | medium-low | Gate met only on **ONE reference frame** (L1 frame06: MAE 17.28 ≤ 22) — **not** full pixel identity; scene 2 at 25.32 (gap +3.32). Paused since W322, kept as a non-regression gate on every milestone-2 wave. Left: 8 render-remainder pieces + other scenes and 15 levels (**docs/RENDER-PLAN.md, DS pools 155–167, W629–W680**, MAE ≤ 22) → then **docs/PIXEL-PLAN.md, DS pools 168–175 (W681–W712)**: pixel identity = byte-exact SHA match, MAE 0.0, on frame06, scene2, L1_DC states and all 15 levels (honest NE where unreachable), strict promotion W300 |
+| 1-M2 | **The engine works as a whole** — functional completeness | in progress | ~62% | 2027-01-12 | medium | End-to-end deterministic run with state hashes. Renderer mechanisms (pools 121–143) + Gameplay block (pools 144–154, pool 144 active) + Script VM block (QP20–QP22) + Audio block (QP6–QP11) + Front-end (QP12–QP16) + Data (QP17–QP19) + Render block (155–167) + Pixel-identity block (168–175). 8 of 30 tracked renderer pieces implemented, 18 partial, 2 notes only, 2 in the last slice |
 | 2 | Assets extraction and decomposition in the original file formats | not started | 0% | 2027-01-02 | medium | All containers unpacked into per-asset files of the original formats |
 | 3 | Engine runs on the decomposed assets (ours) | not started | 0% | 2027-01-05 | medium | Engine switched to the decomposed tree, byte-identical output |
 | 4 | Assets conversion to modern file formats | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree |
@@ -35,7 +35,7 @@ Everything here is the project's own work; no game data is in this repository.
 
 | Engine block | Weight | Done | Subtasks (DS / qwen) | Basis |
 |---|---:|---:|---|---|
-| Reference frame render (gate) | 30% | 100% | DS: render mechanism pools 121–143 (non-regression gate only) | MAE 17.28 <= 22, W322 |
+| Reference frame render — **gate on ONE reference frame (L1 frame06, W322)** | 30% | **gate: 1 frame of 1 level (MAE 17.28 ≤ 22, W322); full pixel identity NOT achieved** | DS: render mechanism pools 121–143 (gate only); then RENDER-PLAN 155–167 → **PIXEL-PLAN 168–175 (W681–W712): pixel identity exact (SHA match, MAE 0.0) on frame06/scene2 and 15 levels** | MAE 17.28 <= 22, W322 — **one reference frame only**; pixel identity priority was deferred to engine completeness; exact is the goal of PIXEL-PLAN (with honest NE where unreachable) |
 | Render residual + other scenes/levels | 15% | ~50% | **DS: RENDER-PLAN, pools 155–167 (13 pools, 52 waves W629–W680) planned; starts after pool 154 (G11)** | scene 2 at 25.32 vs 22; overlay layer matches exactly; residual content attributed (spans 38%, walls 31%, floor 15%, type7 10%, overlay 6%); plan covers 8 remainder pieces (clip bodies, wall driver, floor driver, light, span render, qsort + F-4291, element dispatch, camera emitter) + new reference scenes and 15 levels |
 | Data and formats (MIX, LCW, VQA, levels, TE/ODF, text, items, saves, audio bank) | 15% | ~95% | **qwen: DATA-PLAN, pools QP17–QP19 (QW065–QW076) planned (audit of 88 archives + `lol2 dataaudit` + gap closure)** | 88 archives, 237/237 title frames (MAE 0.0), 15 levels, 170 items, 404 speech cues; native .SAVEGAME stays in DS G10, audio formats in qwen AUDIO-PLAN |
 | Script VM | 10% | ~98% | **qwen: SCRIPT-PLAN, QP20 ACTIVE (QW077–QW080), QP21–QP22 planned (QW081–QW088)**; DS: script effects pool G7 (remove/move runtime) | 32 opcodes, 173 cases, 169 implemented, 4 missing (0x0E timer arm5/6, 0x16, 0xC9, 0xD1 — W64 closed them from community docs, to be confirmed in corpus A or marked honest NE); manifest 37 vs 32 (0x00/0x0b/0xc8/0xcd/0xf0); all 15 levels; 60 Hz |
@@ -44,16 +44,18 @@ Everything here is the project's own work; no game data is in this repository.
 | Audio | 5% | ~55% | **qwen: AUDIO-PLAN, QP5 CLOSED (QW017–QW020 DONE/accepted, QW020 pool closure accepted), QP6–QP11 planned (QW021–QW044) — run after the Script VM block** | PCM core, mixer, runtime, WAV read/write, mixdown + CLI, runtime control, pump to sink; device sink wired; 1 675 tests pass; plan QP6–QP11 adopted 31.12: PE voice engine, music formats/render, music manager + buses, internal/audiogame session, volumes, PE trace |
 | End-to-end run of all 15 levels | 5% | ~20% | DS: pool 154 (G11) | only a short level chain (L1→L3→L4) is checked by the bot; full 15-level self-play planned in G11 |
 
+**Honest note (31.12.2026).** The 30% block «Reference frame render (gate)» is credited as passed only because the W322 gate frame (L1 frame06: MAE 17.2763125 ≤ 22; FULL 13 268 208, TOP 2 127 943) matches the oracle. That is **ONE reference frame of ONE level out of 15** — not full pixel identity. The priority was switched from pixel identity to engine completeness (milestone 2), so the rest of the scenes and levels were not brought to parity. The full path to 100% is planned: **RENDER-PLAN** (pools 155–167: residual render + scene harness + ≥ 6 reference scenes + 15-level baseline + MAE ≤ 22 on frame06 and scene2) → **PIXEL-PLAN** (pools 168–175, W681–W712: pixel identity — byte-exact frame SHA match / MAE 0.0 — on frame06, scene2, L1_DC full states and all 15 levels, honest NE for what cannot be captured).
+
 ## Subtask tracks (DS and qwen) — for 12h checkpoints
 
-Sources of truth: docs/TASK-POOL.md (DS), docs/QTASK-POOL.md (qwen branch), plans docs/GAMEPLAY-PLAN.md + docs/RENDER-PLAN.md (DS), docs/SCRIPT-PLAN.md + docs/AUDIO-PLAN.md + docs/FRONTEND-PLAN.md + docs/DATA-PLAN.md (qwen). Refreshed with every snapshot; child tasks are listed in docs/re/GAMEPLAY-CHILDREN.md + docs/re/RENDER-CHILDREN.md (DS) and docs/QSTATE.md (qwen).
+Sources of truth: docs/TASK-POOL.md (DS), docs/QTASK-POOL.md (qwen branch), plans docs/GAMEPLAY-PLAN.md + docs/RENDER-PLAN.md + docs/PIXEL-PLAN.md (DS), docs/SCRIPT-PLAN.md + docs/AUDIO-PLAN.md + docs/FRONTEND-PLAN.md + docs/DATA-PLAN.md (qwen); documentation debt TODO: docs/QFIX-TODO.md. Refreshed with every snapshot; child tasks are listed in docs/re/GAMEPLAY-CHILDREN.md + docs/re/RENDER-CHILDREN.md + docs/re/PIXEL-CHILDREN.md (DS) and docs/QSTATE.md (qwen).
 
 **DS track — plan docs/GAMEPLAY-PLAN.md (pools 144–154)**
 
 | Pool | Waves | Theme | Status at snapshot |
 |---|---|---|---|
 | 143 (pre-plan) | W581–W584 | M2 mechanisms: camera emitter 0x4d5744 slice, RNG helper 0x4eaf98, closure | CLOSED — W581–W584 DONE (accepted) |
-| 144 — G1 (active) | W585–W588 | Actors: motion, animation, states (0x45c1f0 remainder, 0x41cfb4 solver, 0x46a04c rest) | W585 DONE (accepted; REA audit, POOL144-BACKLOG, F-4365), W586–W588 PENDING |
+| 144 — G1 (active) | W585–W588 | Actors: motion, animation, states (0x45c1f0 remainder, 0x41cfb4 solver, 0x46a04c rest) | W585 DONE (accepted; REA audit, POOL144-BACKLOG, F-4365); W586 DONE (Go p1, F-4375; in review on main `bac695e`); W587–W588 PENDING |
 | 145 — G2 | W589–W592 | Actors: AI, X/Y/heading writer, path planner | planned |
 | 146 — G3 | W593–W596 | Player: motion, collision, region, event→VM | planned |
 | 147 — G4 | W597–W600 | Use/world: doors, chests, switches, ODF links, effects | planned |
@@ -87,6 +89,21 @@ DS child tasks: 0 (journal empty). Each pool is 4 waves: audit (RE, code-0) → 
 
 Render block acceptance (DoD in docs/RENDER-PLAN.md §1): 8 backlog pieces closed (IMPL/PARTIAL/NE), F-4291 resolved, frame06 MAE ≤ 22 (already 17.28) and scene2 MAE ≤ 22 (now 25.32, gap +3.32), ≥ 6 reference scenes measured, 15 levels baseline or honest NE, deterministic scene harness, non-regression gate kept, strict promotion W300, FINDINGS range F-4796..F-5315 (pool 155 = F-4796..F-4835 … pool 167 = F-5276..F-5315).
 
+**DS track — after the Render block: plan docs/PIXEL-PLAN.md (pools 168–175, waves W681–W712) — "Pixel identity (M1)"**
+
+| Pool | Waves | Theme | Status at snapshot |
+|---|---|---|---|
+| 168 — P1 | W681–W684 | Protocol & inventory of exact matches; frame-SHA/MAE harness; oracle campaign; matrix docs/re/PIXEL-MATRIX.md over 15 levels | planned (starts after pool 167) |
+| 169 — P2 | W685–W688 | frame06 (L1) residual → exact: MAE 17.2763125 → 0.0 (EMIT7/classes/zones, opt-in fixes, strict promotion) | planned |
+| 170 — P3 | W689–W692 | scene2 N63 residual → exact: MAE 25.320852864583 → 0.0 | planned |
+| 171 — P4 | W693–W696 | L1_DC full coverage: spawn + motion + actions + HUD — exact/NE | planned |
+| 172 — P5 | W697–W700 | L3_DH, L4_HJ, L5_HC — exact/NE | planned |
+| 173 — P6 | W701–W704 | L7_DH, L8_SJ, L9_DR, L10_DC — exact/NE | planned |
+| 174 — P7 | W705–W708 | L12_CM, L13_RC, L14_HT, L16_CA, L17_HC, L19_BC, L20_BB — exact/NE | planned |
+| 175 — P8 | W709–W712 | Animations/transitions/HUD states on all levels; full 15-level run; block closure M1 | planned |
+
+Pixel-identity block acceptance (DoD in docs/PIXEL-PLAN.md §1): pixel identity = byte-exact frame match to the oracle (SHA-256 RGB 640×400 equal, MAE 0.0); frame06 and scene2 exact or honest NE per class; L1_DC spawn/motion/actions/HUD exact or NE; all 15 levels ≥ 3 reference scenes each — exact or honest NE; frame-stepped SHA chains (W290 walk N1..111 method extended to 15 levels); HUD/overlay states; deterministic harness; non-regression gate kept; strict promotion W300; FINDINGS range F-5316..F-5635 (pool 168 = F-5316..F-5355 … pool 175 = F-5596..F-5635); child journal docs/re/PIXEL-CHILDREN.md.
+
 **qwen track — plans docs/SCRIPT-PLAN.md (QP20–QP22, runs right after QP5), then docs/AUDIO-PLAN.md (QP6–QP11), docs/FRONTEND-PLAN.md (QP12–QP16), docs/DATA-PLAN.md (QP17–QP19)**
 
 | Pool | Waves | Theme | Status at snapshot |
@@ -117,6 +134,20 @@ Render block acceptance (DoD in docs/RENDER-PLAN.md §1): 8 backlog pieces close
 
 qwen child tasks: 0.
 
+## TODO — QFIX: documentation correction debt
+
+**Status: OPEN / TODO** (not a pool; recorded by the architect 31.12.2026 on the operator's instruction; tracked in the repo as docs/QFIX-TODO.md).
+
+**What it is.** A single task for fixing accumulated documentation debt: stale numbers, wrong/overstated declarations (like the «Reference frame render — 100%» row, corrected in this snapshot), duplicated status tables drifting apart between docs, and leftover QFIX marks after the QFIX track was stopped on 30.12 16:05 (its Q-corpus merged into main as 21ff589).
+
+**Examples of the debt (not exhaustive):**
+- Public PROGRESS.md: «Reference frame render (gate) — 100%» was true only for one reference frame of one level (frame06, W322) — fixed in this snapshot; full pixel identity is PIXEL-PLAN.
+- Counters of waves/FINDINGS/tests, PAUSED/100% declarations and references to old plans inside docs/STATE.md, docs/PROGRESS.md and old reports.
+- Duplicated status tables between docs/TASK-POOL.md, docs/QTASK-POOL.md, docs/STATE.md, docs/QSTATE.md and PROGRESS.md — need one source of truth and a cross-check.
+- Leftover QFIX notes/headers in older sections.
+
+**Planned work when a slot is assigned by the architect:** (1) inventory contradictions with a checker script (counts / F-numbers / pool statuses / file references); (2) fix current doc sections without rewriting history; (3) report «was → became» and what remains.
+
 ## Speed
 
 | Last 7 days (24.12 -> 31.12) | Total |
@@ -130,8 +161,8 @@ qwen child tasks: 0.
 
 ## What is left in the engine
 
-- **The renderer is only half mapped — now with a full plan.** The reference frame is close, but a large share of its pixels still comes from a span pipeline the port has only started. Of 30 tracked pieces, 8 are done, 18 are partial, 2 are notes only, 2 in the last slice. Renderer remainder (8 backlog pieces: clip bodies, wall driver, floor driver, light, span render, qsort + OPEN F-4291, element dispatch, camera emitter) is planned as **docs/RENDER-PLAN.md — DS pools 155–167 (W629–W680)**, starting after pool 154.
-- **Other scenes are not measured yet — planned.** The walked scene 2 sits at 25.3 against the target 22; other levels and the HUD states have no measurement yet. RENDER-PLAN pool 155 adds ≥ 4 new reference scenes (≥ 6 total) + baseline for all 15 levels (or honest NE); final pool 167 requires MAE ≤ 22 on frame06 and scene2 under strict promotion W300.
+- **The renderer is only half mapped — and the «100%» gate is one frame of one level.** The W322 gate (MAE 17.2763125 ≤ 22) matches ONE reference frame (L1 frame06). Of 30 tracked pieces, 8 are done, 18 are partial, 2 are notes only, 2 in the last slice. Renderer remainder (8 backlog pieces: clip bodies, wall driver, floor driver, light, span render, qsort + OPEN F-4291, element dispatch, camera emitter) is planned as **docs/RENDER-PLAN.md — DS pools 155–167 (W629–W680)**, starting after pool 154; full pixel identity (byte-exact SHA match, MAE 0.0) on frame06, scene2 and all 15 levels is planned as **docs/PIXEL-PLAN.md — DS pools 168–175 (W681–W712)**, starting after pool 167.
+- **Other scenes are not measured yet — planned.** The walked scene 2 sits at 25.32 against the target 22; other levels and the HUD states have no measurement yet. RENDER-PLAN pool 155 adds ≥ 4 new reference scenes (≥ 6 total) + baseline for all 15 levels (or honest NE); final pool 167 requires MAE ≤ 22 on frame06 and scene2 under strict promotion W300; PIXEL-PLAN 168–175 then brings frame06/scene2 and all 15 levels to exact (SHA match, MAE 0.0) or honest NE.
 - **Script:** 32 opcodes / 173 cases / 169 implemented, 4 missing (0x0E timer arm5/6, 0x16 audio request, 0xC9 random local byte, 0xD1 region move). W64 closed them from community docs; **qwen SCRIPT-PLAN (QP20–QP22, QW077–QW088)** must confirm them in corpus A or mark honest NE, resolve manifest 37 vs 32 (0x00/0x0b/0xc8/0xcd/0xf0), run coverage on all 15 levels and return internal/script to DS; the mapping from scripts to dialogue text is still missing.
 - **Gameplay (pools 144–154; pool 144 active):** actor motion/pathfinding/collision are parts + hypotheses (G1–G2); use/dialog paths are no-ops (G4, G8); combat is calibrated only, actor HP not decoded (G6); inventory has no starter kit or pickup yet (G5); native saves are not implemented (G10); only 3 of 15 levels are covered by the self-play chain (G11). W585 (pool 144) audit done; W586–W588 pending.
 - **Audio (planned: QP6–QP11, after Script VM block):** decoding, mixing, runtime control and pump to sink work (QP5 closed, 19 audio waves accepted), device sink wired; PE voice policy, music formats (XMI/AUD/BNK), music manager, game wiring, volumes and the PE trace are QP6–QP11.
