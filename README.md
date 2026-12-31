@@ -38,7 +38,7 @@ What the project set out to do, what is done, and what is still ahead.
 
 | # | the milestone | status | progress |
 |---|---|---|---|
-| 1 | **Own game engine** (an independent implementation in Go) | in progress | 95% |
+| 1 | **Own game engine** (an independent implementation in Go) | in progress | 83% |
 | 2 | **Assets extraction and decomposition in the original file formats** | not started | — |
 | 3 | **Engine runs on the decomposed assets** (ours) | not started | — |
 | 4 | **Assets conversion to modern file formats** | not started | — |
