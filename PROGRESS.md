@@ -1,6 +1,6 @@
 # PROGRESS — readiness, status and estimates
 
-Snapshot: **2026-12-31 03:50 MSK** (DS: pool 144 (G1 actors) ACTIVE — W585 and W586 DONE (F-4365 / F-4375), W587–W588 PENDING; qwen: QP5 audio CLOSED, **QP20 Script VM ACTIVE** (QW077–QW080 PENDING); last full go-test accept 1 675 pass / 0 fail / 0 skip. **Seven plans fixed ahead:** **GAMEPLAY-PLAN** (DS) — pools 144–154 / W585–W628; **RENDER-PLAN** (DS) — pools 155–167 / W629–W680 (8 render remainder pieces + other scenes and 15 levels, MAE ≤ 22 on frame06 and scene2; starts after pool 154); **PIXEL-PLAN** (DS) — pools 168–175 / W681–W712 (pixel identity = byte-exact SHA match, MAE 0.0, on frame06, scene2, L1_DC states and all 15 levels; starts after pool 167); **SCRIPT-PLAN** (qwen) — pools QP20–QP22 / QW077–QW088 (active); **AUDIO-PLAN** (qwen) — pools QP6–QP11 / QW021–QW044; **FRONTEND-PLAN** (qwen) — pools QP12–QP16 / QW045–QW064; **DATA-PLAN** (qwen) — pools QP17–QP19 / QW065–QW076). **Honest correction (31.12):** «Reference frame render (gate) — 100%» means ONE reference frame of ONE level (L1 frame06, W322: MAE 17.28 ≤ 22), not full-game pixel identity — the priority was switched from pixel identity to engine completeness; the full pixel-identity plan is PIXEL-PLAN. **QFIX documentation debt** is tracked in the TODO block below.
+Snapshot: **2026-12-31 04:00 MSK** (DS: pool 144 (G1 actors) ACTIVE — W585 and W586 DONE and accepted (F-4365 / F-4375, main bac695e), W587–W588 PENDING; qwen: QP5 audio CLOSED, **QP20 Script VM ACTIVE** (QW077–QW080 PENDING); last full go-test accept 1 675 pass / 0 fail / 0 skip. **Seven plans fixed ahead:** **GAMEPLAY-PLAN** (DS) — pools 144–154 / W585–W628; **RENDER-PLAN** (DS) — pools 155–167 / W629–W680 (8 render remainder pieces + other scenes and 15 levels, MAE ≤ 22 on frame06 and scene2; starts after pool 154); **PIXEL-PLAN** (DS) — pools 168–175 / W681–W712 (pixel identity = byte-exact SHA match, MAE 0.0, on frame06, scene2, L1_DC states and all 15 levels; starts after pool 167); **SCRIPT-PLAN** (qwen) — pools QP20–QP22 / QW077–QW088 (active); **AUDIO-PLAN** (qwen) — pools QP6–QP11 / QW021–QW044; **FRONTEND-PLAN** (qwen) — pools QP12–QP16 / QW045–QW064; **DATA-PLAN** (qwen) — pools QP17–QP19 / QW065–QW076). **Honest correction (31.12):** «Reference frame render (gate) — 100%» means ONE reference frame of ONE level (L1 frame06, W322: MAE 17.28 ≤ 22), not full-game pixel identity — the priority was switched from pixel identity to engine completeness; the full pixel-identity plan is PIXEL-PLAN. **QFIX documentation debt** is tracked in the TODO block below.
 Everything here is the project's own work; no game data is in this repository.
 
 **In one line:** pixel parity (milestone 1) is paused — the priority was switched from pixel identity to engine completeness; the gate is passed for ONE reference frame of ONE level only (L1 frame06, MAE 17.28 ≤ 22), not for the whole game. The active work is milestone 2 — making the engine work as a whole: DS runs the Gameplay block (pool 144 active) and will then run the Render block (RENDER-PLAN, 155–167) and the Pixel-identity block (PIXEL-PLAN, 168–175); qwen runs the Script VM block (QP20 active) and then audio, front-end (menu/title/difficulty/intro) and data/formats coverage. All blocks are planned ahead as pools and waves.
@@ -14,9 +14,9 @@ Everything here is the project's own work; no game data is in this repository.
 | 2 | Assets extraction and decomposition in the original file formats | not started | 0% | 2027-01-02 | medium | All containers unpacked into per-asset files of the original formats |
 | 3 | Engine runs on the decomposed assets (ours) | not started | 0% | 2027-01-05 | medium | Engine switched to the decomposed tree, byte-identical output |
 | 4 | Assets conversion to modern file formats | not started | 0% | 2027-01-07 | medium | PNG / WAV / JSON / Lua tree |
-| 4.1 | in-game music | not started | 0% | 2027-01-04 | medium | WAV, one file per track |
-| 4.2 | in-game SFX | not started | 0% | 2027-01-04 | medium | WAV, one file per sound |
-| 4.3 | actors' voice | not started | 0% | 2027-01-05 | medium | WAV, one file per line |
+| 4.1 | in-game music | not started | 0% | 2027-01-04 | medium | WAV, one file per track. Engine side (music formats XMI/AUD/BNK, sampler render, MusicManager) is qwen AUDIO-PLAN pools QP7–QP8 (QW025–QW032) |
+| 4.2 | in-game SFX | not started | 0% | 2027-01-04 | medium | WAV, one file per sound. Engine side (PE voice pool, SFX with PE params) is qwen AUDIO-PLAN pool QP6 (QW021–QW024) |
+| 4.3 | actors' voice | not started | 0% | 2027-01-05 | medium | WAV, one file per line. Engine side (SpeechEngine, W82 speech clips) is qwen AUDIO-PLAN pool QP6 (QW023) |
 | 4.4 | graphics (GFX) | not started | 0% | 2027-01-06 | medium | PNG, indexed + palette |
 | 4.5 | in-game animations | not started | 0% | 2027-01-08 | medium | PNG frames + timing JSON |
 | 5 | Other game assets — logic, static data, savegames | not started | 0% | 2027-01-07 | medium | Lua logic, JSON levels and savegames |
@@ -48,14 +48,14 @@ Everything here is the project's own work; no game data is in this repository.
 
 ## Subtask tracks (DS and qwen) — for 12h checkpoints
 
-Sources of truth: docs/TASK-POOL.md (DS), docs/QTASK-POOL.md (qwen branch), plans docs/GAMEPLAY-PLAN.md + docs/RENDER-PLAN.md + docs/PIXEL-PLAN.md (DS), docs/SCRIPT-PLAN.md + docs/AUDIO-PLAN.md + docs/FRONTEND-PLAN.md + docs/DATA-PLAN.md (qwen); documentation debt TODO: docs/QFIX-TODO.md. Refreshed with every snapshot; child tasks are listed in docs/re/GAMEPLAY-CHILDREN.md + docs/re/RENDER-CHILDREN.md + docs/re/PIXEL-CHILDREN.md (DS) and docs/QSTATE.md (qwen).
+Sources of truth: docs/TASK-POOL.md (DS), docs/QTASK-POOL.md (qwen branch), plans docs/GAMEPLAY-PLAN.md + docs/RENDER-PLAN.md + docs/PIXEL-PLAN.md (DS), docs/SCRIPT-PLAN.md + docs/AUDIO-PLAN.md + docs/FRONTEND-PLAN.md + docs/DATA-PLAN.md (qwen); documentation debt TODO: docs/QFIX-TODO.md. Refreshed with every snapshot; child tasks are listed in docs/re/GAMEPLAY-CHILDREN.md + docs/re/RENDER-CHILDREN.md + docs/re/PIXEL-CHILDREN.md (DS) and docs/QSTATE.md (qwen). The plan documents themselves (docs/GAMEPLAY-PLAN.md, docs/RENDER-PLAN.md, docs/PIXEL-PLAN.md, docs/SCRIPT-PLAN.md, docs/AUDIO-PLAN.md, docs/FRONTEND-PLAN.md, docs/DATA-PLAN.md) live in the Gitea repository (vaskes/lol2, branches main and qwen); this public repository carries only PROGRESS.md, README.md and the docs listed at the end.
 
 **DS track — plan docs/GAMEPLAY-PLAN.md (pools 144–154)**
 
 | Pool | Waves | Theme | Status at snapshot |
 |---|---|---|---|
 | 143 (pre-plan) | W581–W584 | M2 mechanisms: camera emitter 0x4d5744 slice, RNG helper 0x4eaf98, closure | CLOSED — W581–W584 DONE (accepted) |
-| 144 — G1 (active) | W585–W588 | Actors: motion, animation, states (0x45c1f0 remainder, 0x41cfb4 solver, 0x46a04c rest) | W585 DONE (accepted; REA audit, POOL144-BACKLOG, F-4365); W586 DONE (Go p1, F-4375; in review on main `bac695e`); W587–W588 PENDING |
+| 144 — G1 (active) | W585–W588 | Actors: motion, animation, states (0x45c1f0 remainder, 0x41cfb4 solver, 0x46a04c rest) | W585 DONE (accepted; REA audit, POOL144-BACKLOG, F-4365); W586 DONE (Go p1, F-4375; accepted on main `bac695e`); W587–W588 PENDING |
 | 145 — G2 | W589–W592 | Actors: AI, X/Y/heading writer, path planner | planned |
 | 146 — G3 | W593–W596 | Player: motion, collision, region, event→VM | planned |
 | 147 — G4 | W597–W600 | Use/world: doors, chests, switches, ODF links, effects | planned |
@@ -104,35 +104,52 @@ Render block acceptance (DoD in docs/RENDER-PLAN.md §1): 8 backlog pieces close
 
 Pixel-identity block acceptance (DoD in docs/PIXEL-PLAN.md §1): pixel identity = byte-exact frame match to the oracle (SHA-256 RGB 640×400 equal, MAE 0.0); frame06 and scene2 exact or honest NE per class; L1_DC spawn/motion/actions/HUD exact or NE; all 15 levels ≥ 3 reference scenes each — exact or honest NE; frame-stepped SHA chains (W290 walk N1..111 method extended to 15 levels); HUD/overlay states; deterministic harness; non-regression gate kept; strict promotion W300; FINDINGS range F-5316..F-5635 (pool 168 = F-5316..F-5355 … pool 175 = F-5596..F-5635); child journal docs/re/PIXEL-CHILDREN.md.
 
-**qwen track — plans docs/SCRIPT-PLAN.md (QP20–QP22, runs right after QP5), then docs/AUDIO-PLAN.md (QP6–QP11), docs/FRONTEND-PLAN.md (QP12–QP16), docs/DATA-PLAN.md (QP17–QP19)**
+**qwen track — pre-plan audio pools QP1–QP5 (waves QW001–QW020): CLOSED** — QW001–QW004 audio output core, QW005–QW008 mixer/stream/CLI options, QW009–QW012 dynamic mixer + gapless loop, QW013–QW016 AudioRuntime + WAV I/O, QW017–QW020 mixdown to WAV + runtime control + pump to sink; QW020 closure accepted (1 675 tests pass / 0 fail / 0 skip).
 
-| Pool | Waves | Theme | Status at snapshot |
+**qwen track — plan docs/SCRIPT-PLAN.md (pools QP20–QP22, waves QW077–QW088) — "Script VM" (runs right after QP5; active now)**
+
+| Pool | Waves | Theme (what each wave does) | Status at snapshot |
 |---|---|---|---|
-| QP5 (closed) | QW017–QW020 | Mixdown to WAV, runtime control, pump to sink | CLOSED — QW017–QW020 DONE, QW020 closure accepted (1 675 tests pass / 0 fail / 0 skip) |
-| QP20 (active) | QW077–QW080 | Script VM S-1 (RE, code-0): opcode dispatcher + handler VA map (QW077); bodies 0x0E arm5/6 + RNG 0x12415C and 0xC9 + 0x64C48 (QW078); bodies 0x16 (0x61190/0xE3D2C) and 0xD1 (0x6583C) (QW079); verdict + closure (QW080) | ACTIVE — QW077–QW080 PENDING; qwen's zone temporarily includes internal/script/**, cmd/lol2/script*.go, cmd/lol2/w63_test.go (docs/SCRIPT-PLAN.md §5) |
-| QP21 | QW081–QW084 | Script VM S-2 (Go): 0x0E, 0xC9, 0x16 + 0xD1 by confirmed corpus A semantics, verdict, closure | planned (after QP20) |
-| QP22 | QW085–QW088 | Script VM S-3: manifest 37 vs 32 (0x00/0x0b/0xc8/0xcd/0xf0), coverage run over 15 levels, block closure, internal/script returned to DS | planned |
-| QP6 | QW021–QW024 | PE voice engine: slots/priorities/triggers, speech engine | planned (starts after QP22) |
-| QP7 | QW025–QW028 | Music: DMUSIC.MIX/XMI/AUD/Bnk formats, sampler render | planned |
-| QP8 | QW029–QW032 | Music manager + mix buses (music/voice/sfx) | planned |
-| QP9 | QW033–QW036 | internal/audiogame session + wiring contract for DS | planned |
-| QP10 | QW037–QW040 | Volumes, options, robustness | planned |
-| QP11 | QW041–QW044 | PE trace diff + audio DoD close (M16) | planned |
+| QP20 — S-1 (active) | QW077–QW080 | RE, code-0: QW077 opcode dispatcher + handler VA map (4 W63 missing opcodes); QW078 bodies 0x0E timer arm5/6 + RNG 0x12415C and 0xC9 random local byte (0x64C48); QW079 bodies 0x16 (0x61190/0xE3D2C) and 0xD1 (0x6583C); QW080 verdict + closure | ACTIVE — QW077–QW080 all PENDING; qwen's zone temporarily includes internal/script/**, cmd/lol2/script*.go, cmd/lol2/w63_test.go (docs/SCRIPT-PLAN.md §5) |
+| QP21 — S-2 | QW081–QW084 | Go, by confirmed corpus A semantics: QW081 0x0E timer arm5/6 (reload + RNG); QW082 0xC9 random_local_byte; QW083 0x16 audio request + 0xD1 region move; QW084 verdict + closure | planned (after QP20) |
+| QP22 — S-3 | QW085–QW088 | QW085 manifest 37 vs 32 (0x00/0x0b/0xc8/0xcd/0xf0) by corpus A; QW086 manifest/status fix in Go; QW087 coverage run over 15 levels + numbers/goldens check; QW088 closure of the Script VM block, internal/script returned to DS | planned (after QP21) |
 
-**qwen track (after audio) — plan docs/FRONTEND-PLAN.md (pools QP12–QP16, waves QW045–QW064) and docs/DATA-PLAN.md (pools QP17–QP19, waves QW065–QW076)**
+Script block acceptance (DoD in docs/SCRIPT-PLAN.md §1): the 4 missing opcodes are confirmed in corpus A or marked honest NE; manifest 37 vs 32 resolved; all 15 levels covered; tests/gates green; block closed.
 
-| Pool | Waves | Theme | Status at snapshot |
+**qwen track — plan docs/AUDIO-PLAN.md (pools QP6–QP11, waves QW021–QW044) — "Audio, DoD M16" (starts after QP22 — Script VM goes first by the operator's decision 31.12)**
+
+| Pool | Waves | Theme (what each wave does) | Status at snapshot |
 |---|---|---|---|
-| QP12 — FE-1 | QW045–QW048 | Front-end state machine and working menu wrapper: RE boot/menu dispatch → `internal/frontend` → `cmd/lol2/frontend` (title→menu→difficulty→intro→gameplay) | planned (starts after QP11) |
-| QP13 — FE-2 | QW049–QW052 | Options screen (RE → render/nav → apply settings; volumes → audio runtime) | planned |
-| QP14 — FE-3 | QW053–QW056 | Help (helptext.trr) + Extras/credits (credits.trr) | planned |
-| QP15 — FE-4 | QW057–QW060 | Save/Load/Delete/Autosave slot screens + save-API calls (W54 envelope) | planned |
-| QP16 — FE-5 | QW061–QW064 | Mouse input, end-to-end scenario, front-end block closure | planned |
-| QP17 — DF-1 | QW065–QW068 | Data audit of 88 archives/formats → DATA-BACKLOG + `lol2 dataaudit` + gap #1 | planned |
-| QP18 — DF-2 | QW069–QW072 | Format gap closure (VQA/levels/TE-ODF/TRR/items per backlog) | planned |
-| QP19 — DF-3 | QW073–QW076 | Final verification, DATA-COVERAGE.md + DATA-INVENTORY, block closure | planned |
+| QP6 | QW021–QW024 | PE voice engine: QW021 RE voice pool, triggers and PE playback chain (0x49cd50/0x49e254/0x49e340/0x49ca34/0x61190/0xe3d2c); QW022 VoiceManager (19 channels, priorities/replacement, loop, pan/attenuation); QW023 SpeechEngine (W82 speech clips); QW024 QA/RE verdict + closure | planned (starts right after QP22) |
+| QP7 | QW025–QW028 | Music data, formats, render: QW025 RE DMUSIC.MIX (XMI/AUD), BNK, AIL; QW026 XMI/AUD parser + track loader; QW027 sampler render to PCM 44.1k stereo; QW028 QA/RE verdict + closure | planned |
+| QP8 | QW029–QW032 | Music manager + mix buses: QW029 RE music switching rules and states (0x464c78, PTR_DAT_0059c9d4); QW030 MusicManager (start/switch/stop/fade/loop); QW031 mix buses music/voice/sfx with separate volumes; QW032 QA/RE verdict + closure | planned |
+| QP9 | QW033–QW036 | Audio session + game wiring: QW033 internal/audiogame Session API + event log + headless; QW034 `lol2 run --audio`; QW035 wiring calls into gameplay/script/menu; QW036 QA/RE verdict + closure | planned |
+| QP10 | QW037–QW040 | Volumes, options, robustness: QW037 RE PE volume vars/options screen; QW038 volume model + persistence + flags; QW039 stability and performance (fade, underrun, race); QW040 QA/RE verdict + closure | planned |
+| QP11 | QW041–QW044 | PE trace + audio DoD close (M16): QW041 reference audio-event trace PE vs port; QW042 trace diff + closing divergences; QW043 extended smoke with audio; QW044 closure of QP11 and of the audio block (M16) | planned |
 
-qwen child tasks: 0.
+Audio block acceptance (DoD in docs/AUDIO-PLAN.md §1, 8 points): device output in the real game (Ebiten sink) with headless silence; SFX from EFX words with PE params (volume/attenuation/pan, 19-voice pool, priority replacement, loops); speech by W82; music from DMUSIC.MIX (XMI/AUD + BNK samples) switched/looped by PE rules; master/music/sfx/speech volumes live; no underrun at 60 Hz on 2 cores; determinism (event scenario → PCM sha256 goldens) + corpus A references or honest NE; wiring to the game.
+
+**Milestone 4 (assets conversion to modern formats) — where qwen's audio work stands:** the AUDIO-PLAN pools QP6–QP11 are the engine side of 4.1 music / 4.2 SFX / 4.3 voice (PE voice engine, music formats and sampler render, mix buses, volumes, PE trace) and close the «sound ready» DoD (M16); the WAV writer (QW014) and offline mixdown to WAV (QW017) already exist from QP4–QP5. Mass conversion of every track/sound/line into a WAV asset tree (the 4.1–4.3 rows) and 4.4 GFX / 4.5 animations are not yet broken into pools.
+
+**qwen track — plan docs/FRONTEND-PLAN.md (pools QP12–QP16, waves QW045–QW064) — "Front-end: menu / title / difficulty / intro" (starts after QP11)**
+
+| Pool | Waves | Theme (what each wave does) | Status at snapshot |
+|---|---|---|---|
+| QP12 — FE-1 | QW045–QW048 | State machine and working menu wrapper: QW045 RE boot flow, menu dispatcher 0x471220, menu item wrapper; QW046 internal/frontend state machine + action router; QW047 cmd/lol2/frontend window + working wrapper (title→menu→difficulty→intro→gameplay); QW048 QA/RE verdict + closure | planned (starts after QP11) |
+| QP13 — FE-2 | QW049–QW052 | Options screen: QW049 RE Options (0x474578/0x4709ec), opttext.trr, apply; QW050 model, render and navigation; QW051 applying settings to the port (volumes → audio runtime); QW052 QA/RE verdict + closure | planned |
+| QP14 — FE-3 | QW053–QW056 | Help + Extras: QW053 RE Help (0x426fd4/0x42733c) and Extras/credits (0x474e84); QW054 Help screen (text, render, paging); QW055 Extras/credits screen; QW056 QA/RE verdict + closure | planned |
+| QP15 — FE-4 | QW057–QW060 | Save/Load: QW057 RE Save/Load/Delete/Autosave (0x472ae8) and item-enable conditions; QW058 slot screens; QW059 calls to the save API (W54 envelope); QW060 QA/RE verdict + closure | planned |
+| QP16 — FE-5 | QW061–QW064 | QW061 RE mouse/clicks (0x486770/0x486040/0x485f68/0x485e88) and title/intro skip; QW062 mouse in the frontend window (click = select + activate); QW063 end-to-end scenario `lol2 frontend --e2e`; QW064 QA/RE closure of pool QP16 and of the front-end block | planned |
+
+**qwen track — plan docs/DATA-PLAN.md (pools QP17–QP19, waves QW065–QW076) — "Data and formats coverage" (starts after QP16)**
+
+| Pool | Waves | Theme (what each wave does) | Status at snapshot |
+|---|---|---|---|
+| QP17 — DF-1 | QW065–QW068 | Data audit: QW065 inventory of 88 MIX archives and formats → docs/re/DATA-BACKLOG.md; QW066 internal/dataaudit + `lol2 dataaudit` deterministic coverage report; QW067 closing gap #1 (candidate C1); QW068 QA/RE verdict + closure | planned (starts after QP16) |
+| QP18 — DF-2 | QW069–QW072 | Format gaps: QW069 remainder audit and candidates C2/C3; QW070 gap #2 (C2); QW071 gap #3 (C3); QW072 QA/RE verdict + closure | planned |
+| QP19 — DF-3 | QW073–QW076 | Final verification + closure: QW073 independent final verification of formats against corpus A and the oracle; QW074 docs/DATA-COVERAGE.md + DATA-INVENTORY update; QW075 extended smoke of all data commands; QW076 QA/RE closure of pool QP19 and of the Data block | planned |
+
+qwen child tasks: 0 (docs/QSTATE.md «Дочерние задачи» and «Нужно решение архитектора» are both empty).
 
 ## TODO — QFIX: documentation correction debt
 
